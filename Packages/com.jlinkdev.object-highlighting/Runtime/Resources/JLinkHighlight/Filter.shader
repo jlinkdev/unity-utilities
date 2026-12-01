@@ -8,6 +8,11 @@ Shader "Hidden/jlinkdev/ObjectHighlight/Filter"
         #pragma target 3.5
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         TEXTURE2D(_JlhSource);
+        TEXTURE2D(_JlhSurfaceMask);
+        TEXTURE2D(_JlhShape);
+        TEXTURE2D(_JlhSpans);
+        int _JlhSilhouetteMode;
+        float4 _JlhSurfaceLight;
         TEXTURE2D(_JlhDistance);
         TEXTURE2D(_JlhGlow);
         float4 _JlhParameters, _JlhOutline, _JlhHalo;
@@ -70,7 +75,23 @@ Shader "Hidden/jlinkdev/ObjectHighlight/Filter"
         float4 Composite(Varyings i) : SV_Target
         {
             float outside = 1 - Coverage(i.uv);
-            if (outside <= 0) return 0;
+            float3 surface = 0;
+            if (_JlhSurfaceLight.a > 0)
+                surface = _JlhSurfaceLight.rgb * _JlhSurfaceLight.a * SAMPLE_TEXTURE2D_LOD(_JlhSurfaceMask, sampler_LinearClamp, i.uv, 0).r;
+            if (outside <= 0) return float4(surface, 0);
+            if (_JlhSilhouetteMode != 0)
+            {
+                if (SAMPLE_TEXTURE2D_LOD(_JlhShape, sampler_PointClamp, i.uv, 0).r > 0.5) return float4(surface, 0);
+                if (_JlhSilhouetteMode == 2)
+                {
+                    uint w, h;
+                    _JlhShape.GetDimensions(w, h);
+                    int2 p = min(int2(i.uv * float2(w, h)), int2(w - 1, h - 1));
+                    float2 row = _JlhSpans.Load(int3(p.y, 0, 0)).rg;
+                    float2 col = _JlhSpans.Load(int3(p.x, 1, 0)).rg;
+                    if (p.x > row.x && p.x < row.y && p.y > col.x && p.y < col.y) return float4(surface, 0);
+                }
+            }
             float opacity = 0;
             if (_JlhParameters.z > 0)
             {
@@ -87,7 +108,7 @@ Shader "Hidden/jlinkdev/ObjectHighlight/Filter"
             float halo = 0;
             if (_JlhParameters.w > 0)
                 halo = SAMPLE_TEXTURE2D_LOD(_JlhGlow, sampler_LinearClamp, i.uv, 0).r * _JlhParameters.w * _JlhHalo.a;
-            return float4((_JlhOutline.rgb * opacity + _JlhHalo.rgb * halo * (1 - opacity)) * outside, opacity * outside);
+            return float4(surface + (_JlhOutline.rgb * opacity + _JlhHalo.rgb * halo * (1 - opacity)) * outside, opacity * outside);
         }
         ENDHLSL
 

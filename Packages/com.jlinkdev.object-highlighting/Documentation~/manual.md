@@ -8,6 +8,9 @@ The included **Hover** style draws a 2 px cyan outline. **Selected** draws a 3 p
 | --- | --- | --- |
 | Outline Width | 0–8 camera render pixels | Radius of the exterior contour. Zero skips the distance pass. |
 | Outline Color | RGBA | Alpha controls contour opacity. |
+| Outer Silhouette Only | On or off | Limits feedback to exposed outside edges. Suppresses contour and halo around occluder cutouts and enclosed gaps. |
+| Illuminate Silhouette Surface | On or off | Opt in to Surface Light on visible target pixels while using Outer Silhouette Only. Defaults to off. |
+| Surface Light | HDR RGB and alpha | Adds color to the visible surfaces of this style. Alpha controls strength. Zero alpha disables it. Uses the captured silhouette in the existing composite pass. |
 | Glow Radius | 0–32 camera render pixels | Extent of the separable blur. Zero skips glow processing. |
 | Glow Color | HDR RGB and alpha | RGB tints the added light and alpha scales its contribution. |
 | Glow Intensity | 0–4 | Scales the halo independently of the line. Zero skips glow processing. |
@@ -20,7 +23,9 @@ Use an outline by itself for precise focus feedback. For a glow by itself, set O
 
 **Half** processes the blur at roughly a quarter of the full-resolution pixel count. **Quarter** uses roughly one sixteenth and works well for broad halos on large silhouettes. Use **Full** for thin parts, narrow halos, or close-up captures. Downsampling averages coverage before blurring. Small features can lose glow contrast at the lower settings. **Off** removes both blur passes and their downsample while preserving outlines.
 
-The feature skips inactive cameras and enqueues no effect when every target is idle. It groups the visible draw items by shared style asset, captures each active style against opaque depth, then composites only outside the combined highlighted silhouettes. An outline uses a bounded horizontal distance search and a vertical distance comparison for rounded corners. Glow uses horizontal and vertical Gaussian passes with paired bilinear samples and adds light directly to the camera color. Scene Bloom is optional. Different styles require additional full-screen work. Reuse style assets across targets to keep that cost bounded.
+The feature skips inactive cameras and enqueues no effect when every target is idle. It groups the visible draw items by shared style asset, captures each active style against opaque depth, then composites the outline and glow outside the combined silhouettes. Surface Light uses each style’s own silhouette. An outline uses a bounded horizontal distance search and a vertical distance comparison for rounded corners. Glow uses horizontal and vertical Gaussian passes with paired bilinear samples and adds light directly to the camera color. Scene Bloom is optional. Different styles require additional full-screen work. Reuse style assets across targets to keep that cost bounded.
+
+With Outer Silhouette Only, the visible, depth-tested mask still supplies the contour and halo. A second mask records the full projected geometry and excludes interior pixels, including places covered by another object. On compute-capable devices, a scan finds the extent of the projection along each screen row and column. Feedback stays out of gaps bounded on both axes. This conservative rule can also quiet deep concavities. The scans operate on the merged geometry of each active style. Devices without compute shaders use full-projection exclusion alone.
 
 Use the Frame Debugger or Render Graph Viewer to inspect **Highlight silhouettes**, **Highlight outline distance**, **Highlight glow downsample**, **Highlight glow horizontal**, **Highlight glow vertical**, and **Highlight exterior composite**. Compare resolutions on the target device at the intended camera resolution.
 

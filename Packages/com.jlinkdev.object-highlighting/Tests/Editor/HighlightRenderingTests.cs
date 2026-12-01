@@ -105,6 +105,29 @@ namespace jlinkdev.ObjectHighlighting.Tests
             Assert.That(pixels.GetPixel(80, 64).maxColorComponent, Is.LessThan(0.02f));
         }
 
+        [Test]
+        public void SurfaceLightFollowsItsOwnStyleAndClearsOnExit()
+        {
+            var style = ScriptableObject.CreateInstance<HighlightStyle>();
+            try
+            {
+                style.outlineWidth = 0;
+                style.glowIntensity = 0;
+                style.surfaceLight = new Color(1, .5f, 0, .25f);
+                target.hoverStyle = style;
+                target.SetHovered(true);
+                var other = Box("Other style", new Vector3(1.1f, 0, 4), .5f).AddComponent<ObjectHighlight>();
+                other.SetSelected(true);
+                Render();
+                Assert.That(pixels.GetPixel(64, 64).r, Is.GreaterThan(.18f));
+                Assert.That(pixels.GetPixel(99, 64).maxColorComponent, Is.LessThan(.02f));
+                target.SetHovered(false);
+                Render();
+                Assert.That(pixels.GetPixel(64, 64).maxColorComponent, Is.LessThan(.02f));
+            }
+            finally { Object.DestroyImmediate(style); }
+        }
+
         [TestCase(ObjectHighlightRendererFeature.GlowResolution.Full)]
         [TestCase(ObjectHighlightRendererFeature.GlowResolution.Half)]
         [TestCase(ObjectHighlightRendererFeature.GlowResolution.Quarter)]
@@ -161,6 +184,42 @@ namespace jlinkdev.ObjectHighlighting.Tests
                 Object.DestroyImmediate(mesh);
                 Object.DestroyImmediate(style);
             }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void OuterSilhouetteKeepsHolesAndForegroundCutoutsQuiet(bool illuminateSurface)
+        {
+            var style = ScriptableObject.CreateInstance<HighlightStyle>();
+            try
+            {
+                style.outerSilhouetteOnly = true;
+                style.illuminateSilhouetteSurface = illuminateSurface;
+                style.outlineWidth = 3;
+                style.outlineColor = Color.white;
+                style.surfaceLight = Color.white;
+                target.hoverStyle = style;
+                target.SetHovered(true);
+                target.GetComponent<MeshRenderer>().enabled = false;
+                foreach (float side in new[] { -1f, 1f })
+                {
+                    var bar = Box("Side", new Vector3(side * .6f, 0, 4), 1);
+                    bar.transform.localScale = new Vector3(.2f, 1.4f, .2f);
+                    bar.transform.SetParent(target.transform, true);
+                    var rail = Box("Rail", new Vector3(0, side * .6f, 4), 1);
+                    rail.transform.localScale = new Vector3(1.4f, .2f, .2f);
+                    rail.transform.SetParent(target.transform, true);
+                }
+                Box("Foreground", new Vector3(.6f, 0, 2), .3f);
+                Render();
+                Assert.That(pixels.GetPixel(40, 64).r, Is.GreaterThan(.3f), "Exposed outer edge");
+                Assert.That(pixels.GetPixel(49, 64).r, Is.LessThan(.02f), "Inside the opening");
+                Assert.That(pixels.GetPixel(83, 60).r, Is.LessThan(.02f), "Foreground cutout");
+                float surface = pixels.GetPixel(45, 64).r;
+                if (illuminateSurface) Assert.That(surface, Is.GreaterThan(.3f), "Visible surface");
+                else Assert.That(surface, Is.LessThan(.02f), "Contour only");
+            }
+            finally { Object.DestroyImmediate(style); }
         }
 
         [Test]

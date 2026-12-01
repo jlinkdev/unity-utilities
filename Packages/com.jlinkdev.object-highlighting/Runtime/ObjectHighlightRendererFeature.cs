@@ -57,6 +57,7 @@ namespace jlinkdev.ObjectHighlighting
             private readonly ObjectHighlightRendererFeature settings;
             private readonly Material maskMaterial, filterMaterial;
             private readonly HighlightStyle hover, selection;
+            private readonly ComputeShader spanShader;
             private readonly Plane[] planes = new Plane[6];
             private readonly List<Material> slots = new List<Material>();
             private readonly List<Group> groups = new List<Group>();
@@ -80,6 +81,7 @@ namespace jlinkdev.ObjectHighlighting
                 this.settings = settings;
                 this.maskMaterial = maskMaterial;
                 this.filterMaterial = filterMaterial;
+                spanShader = Resources.Load<ComputeShader>("JLinkHighlight/SilhouetteSpans");
                 hover = Resources.Load<HighlightStyle>("JLinkHighlight/Hover");
                 selection = Resources.Load<HighlightStyle>("JLinkHighlight/Selected");
                 renderPassEvent = RenderPassEvent.BeforeRenderingTransparents;
@@ -109,7 +111,7 @@ namespace jlinkdev.ObjectHighlighting
                     var style = target.IsSelected ? target.selectedStyle : target.hoverStyle;
                     if (!style) style = target.IsSelected ? settings.defaultSelection : settings.defaultHover;
                     if (!style) style = target.IsSelected ? selection : hover;
-                    if (!style || (style.Width == 0 && (style.Radius == 0 || settings.glowResolution == GlowResolution.Off))) continue;
+                    if (!style || (!style.HasSurfaceLight && style.Width == 0 && (style.Radius == 0 || settings.glowResolution == GlowResolution.Off))) continue;
                     Group group = null;
                     foreach (var renderer in target.GetRenderers())
                     {
@@ -207,8 +209,36 @@ namespace jlinkdev.ObjectHighlighting
                             BlurParameters(0, 1f / reduced.height, style.Radius * reduced.height / height));
                     }
 
+                    // Visible geometry supplies the light. The full projection only excludes pixels,
+                    // so an obscured part cannot create an edge or reveal a hidden object.
+                    TextureHandle shape = default, spans = default;
+                    if (style.outerSilhouetteOnly)
+                    {
+                        full.name = "Highlight full projection";
+                        full.clearBuffer = true;
+                        full.clearColor = Color.clear;
+                        shape = graph.CreateTexture(full);
+                        using (var captureShape = graph.AddRasterRenderPass<CaptureData>("Highlight full projection", out var shapeData))
+                        {
+                            shapeData.material = maskMaterial;
+                            shapeData.items = group.items;
+                            captureShape.SetRenderAttachment(shape, 0);
+                            captureShape.SetRenderFunc(static (CaptureData d, RasterGraphContext ctx) =>
+                            {
+                                foreach (var item in d.items)
+                                    ctx.cmd.DrawRenderer(item.renderer, d.material, item.submesh, 1);
+                            });
+                        }
+                        spans = RecordSpans(graph, shape, width, height);
+                    }
+
                     using var builder = graph.AddRasterRenderPass<CompositeData>("Highlight exterior composite", out var data);
                     data.mask = union;
+                    data.shape = shape;
+                    data.spans = spans;
+                    if (shape.IsValid()) builder.UseTexture(shape);
+                    if (spans.IsValid()) builder.UseTexture(spans);
+                    data.surfaceMask = style.HasSurfaceLight ? group.mask : union;
                     data.distance = distance;
                     data.glow = glow;
                     data.material = filterMaterial;
@@ -216,14 +246,22 @@ namespace jlinkdev.ObjectHighlighting
                     bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
                     data.outline = linear ? style.outlineColor.linear : style.outlineColor;
                     data.halo = linear ? style.glowColor.linear : style.glowColor;
+                    data.surfaceLight = style.HasSurfaceLight ? (linear ? style.surfaceLight.linear : style.surfaceLight) : Color.clear;
                     builder.UseTexture(union);
+                    if (!data.surfaceMask.Equals(union) && !data.surfaceMask.Equals(distance) && !data.surfaceMask.Equals(glow))
+                        builder.UseTexture(data.surfaceMask);
                     if (!distance.Equals(union)) builder.UseTexture(distance);
                     if (!glow.Equals(union) && !glow.Equals(distance)) builder.UseTexture(glow);
                     builder.SetRenderAttachment(resources.activeColorTexture, 0, AccessFlags.ReadWrite);
                     builder.AllowGlobalStateModification(true);
                     builder.SetRenderFunc(static (CompositeData d, RasterGraphContext ctx) =>
                     {
+                        ctx.cmd.SetGlobalInt(SilhouetteMode, d.spans.IsValid() ? 2 : d.shape.IsValid() ? 1 : 0);
+                        if (d.shape.IsValid()) ctx.cmd.SetGlobalTexture(Shape, d.shape);
+                        if (d.spans.IsValid()) ctx.cmd.SetGlobalTexture(Spans, d.spans);
                         ctx.cmd.SetGlobalTexture(Source, d.mask);
+                        ctx.cmd.SetGlobalTexture(SurfaceMask, d.surfaceMask);
+                        ctx.cmd.SetGlobalVector(SurfaceLight, d.surfaceLight);
                         ctx.cmd.SetGlobalTexture(Distance, d.distance);
                         ctx.cmd.SetGlobalTexture(Glow, d.glow);
                         ctx.cmd.SetGlobalVector(Parameters, d.parameters);
@@ -239,6 +277,45 @@ namespace jlinkdev.ObjectHighlighting
             private static readonly int Glow = Shader.PropertyToID("_JlhGlow");
             private static readonly int Parameters = Shader.PropertyToID("_JlhParameters");
             private static readonly int Outline = Shader.PropertyToID("_JlhOutline");
+            private TextureHandle RecordSpans(RenderGraph graph, TextureHandle shape, int width, int height)
+            {
+                if (!spanShader || !SystemInfo.supportsComputeShaders) return TextureHandle.nullHandle;
+                // One min/max pair per screen row and column. Both extrema must enclose a pixel
+                // before a hole is suppressed; an exposed edge still follows the actual mesh.
+                int count = Mathf.Max(width, height);
+                var spans = graph.CreateTexture(new TextureDesc(count, 2)
+                {
+                    name = "Highlight silhouette spans", format = GraphicsFormat.R32G32_SFloat,
+                    enableRandomWrite = true, filterMode = FilterMode.Point
+                });
+                using var builder = graph.AddComputePass<SpanData>("Highlight silhouette spans", out var data);
+                data.shader = spanShader;
+                data.shape = shape;
+                data.spans = spans;
+                data.count = count;
+                builder.UseTexture(shape);
+                builder.UseTexture(spans, AccessFlags.Write);
+                builder.SetRenderFunc(static (SpanData d, ComputeGraphContext ctx) =>
+                {
+                    ctx.cmd.SetComputeTextureParam(d.shader, 0, Shape, d.shape);
+                    ctx.cmd.SetComputeTextureParam(d.shader, 0, Spans, d.spans);
+                    ctx.cmd.DispatchCompute(d.shader, 0, d.count, 2, 1);
+                });
+                return spans;
+            }
+
+            private sealed class SpanData
+            {
+                public ComputeShader shader;
+                public TextureHandle shape, spans;
+                public int count;
+            }
+
+            private static readonly int Shape = Shader.PropertyToID("_JlhShape");
+            private static readonly int Spans = Shader.PropertyToID("_JlhSpans");
+            private static readonly int SilhouetteMode = Shader.PropertyToID("_JlhSilhouetteMode");
+            private static readonly int SurfaceMask = Shader.PropertyToID("_JlhSurfaceMask");
+            private static readonly int SurfaceLight = Shader.PropertyToID("_JlhSurfaceLight");
             private static readonly int Halo = Shader.PropertyToID("_JlhHalo");
 
             private sealed class CaptureData
@@ -249,9 +326,9 @@ namespace jlinkdev.ObjectHighlighting
 
             private sealed class CompositeData
             {
-                public TextureHandle mask, distance, glow;
+                public TextureHandle mask, surfaceMask, distance, glow, shape, spans;
                 public Material material;
-                public Vector4 parameters, outline, halo;
+                public Vector4 parameters, outline, halo, surfaceLight;
             }
 
             private sealed class FilterData

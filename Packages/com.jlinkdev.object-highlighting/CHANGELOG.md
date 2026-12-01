@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Outer-silhouette styles can opt in to visible-surface brightening while preserving contour exclusion.
+
+- Added optional outer-silhouette filtering for enclosed gaps and foreground cutouts.
+
+- Highlight styles can add light to visible target surfaces in the existing composite pass.
+
 - Selection Gallery can install and use the shared Sample Framework caption skin on demand.
 
 ## 0.1.0

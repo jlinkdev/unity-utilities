@@ -1,0 +1,28 @@
+#pragma kernel FindExtents
+
+Texture2D<float> _JlhShape;
+RWTexture2D<float2> _JlhSpans;
+groupshared uint firstPixel;
+groupshared uint lastPixel;
+
+[numthreads(64,1,1)]
+void FindExtents(uint3 group : SV_GroupID, uint lane : SV_GroupIndex)
+{
+    uint width, height;
+    _JlhShape.GetDimensions(width, height);
+    bool row = group.y == 0;
+    uint length = row ? width : height;
+    if (group.x >= (row ? height : width)) return;
+    if (lane == 0) { firstPixel = length; lastPixel = 0; }
+    GroupMemoryBarrierWithGroupSync();
+
+    uint lo = length, hi = 0;
+    for (uint i = lane; i < length; i += 64)
+    {
+        uint2 pixel = row ? uint2(i, group.x) : uint2(group.x, i);
+        if (_JlhShape.Load(int3(pixel, 0)) > 0.5) { lo = min(lo, i); hi = i; }
+    }
+    if (lo < length) { InterlockedMin(firstPixel, lo); InterlockedMax(lastPixel, hi); }
+    GroupMemoryBarrierWithGroupSync();
+    if (lane == 0) _JlhSpans[group.xy] = float2(firstPixel, lastPixel);
+}
