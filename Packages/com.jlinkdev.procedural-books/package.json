@@ -1,0 +1,25 @@
+{
+  "name": "com.jlinkdev.procedural-books",
+  "displayName": "jlinkdev Procedural Books",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "description": "Build, decorate and animate books with editable bindings, cover tooling, printed pages and shelf-ready meshes.",
+  "license": "MIT",
+  "author": {
+    "name": "Justin Link"
+  },
+  "dependencies": {
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Book Workshop",
+      "description": "Bind, print and tool books at a studio workbench.",
+      "path": "Samples~/Book Workshop"
+    }
+  ]
+}

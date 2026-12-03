@@ -1,0 +1,1 @@
+{"name":"jlinkdev.ProceduralBooks.EditorTests","references":["jlinkdev.ProceduralBooks","jlinkdev.ProceduralBooks.Editor"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"],"autoReferenced":false}

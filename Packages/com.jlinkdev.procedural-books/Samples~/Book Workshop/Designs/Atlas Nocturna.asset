@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28ad469f7813a644b8a866da86c615d1, type: 3}
+  m_Name: Atlas Nocturna
+  m_EditorClassIdentifier:
+  recipe:
+    family: 7
+    output: 0
+    binding: 0
+    hinge: 0
+    placement: 0
+    edge: 4
+    extras: 1
+    pageWidth: 0.166
+    pageHeight: 0.235
+    paperThickness: 0.034
+    coverThickness: 0.0035
+    coverOverhang: 0.004
+    cornerRadius: 0.0055
+    spineRoundness: 0.84
+    pageArch: 0.0024
+    restingAngle: 1.8
+    coverDuration: 1.15
+    pageDuration: 1.2
+    thumbStagger: 0.31
+    pageCurl: 0.75
+    initialOpenness: 0
+    initialPosition: 0.015625
+    leafCount: 64
+    widthSegments: 32
+    heightSegments: 12
+    coverColor: {r: 1, g: 1, b: 1, a: 1}
+    bindingColor: {r: 0.16, g: 0.27, b: 0.23, a: 1}
+    paperColor: {r: 0.95, g: 0.93, b: 0.84, a: 1}
+    accessoryColor: {r: 0.52, g: 0.29, b: 0.14, a: 1}
+    edgeColor: {r: 0.66, g: 0.44, b: 0.18, a: 1}
+    content:
+      textMode: 0
+      readingStartPage: 4
+      typeSizeMm: 3.6
+      lineSpacing: 1.4
+      columns: 1
+      printDensity: 0.72
+      printSeed: 381
+      readingText: "On the first clear evening of October, I carried the folding table to the landing outside the east door. The table had an uneven foot. A piece of card from the telescope case made it steady, and the cover of this atlas made a good windbreak for the lamp. Beyond the rail I could see the roofs of six houses, the pale curve of the road, and a single light in the mill. I put all three into the margin of my first drawing.\n\nIt is tempting to begin with the brightest point in an empty sky. I began with the chimney. It stayed where I had drawn it while I could take my time with the rest. The three lights above the chimney made a narrow triangle. By holding my pencil at arm's length I could compare its long side with its short side. A few small marks on the page were enough. Connecting every mark would have made my sketch quite a different sky.\n\nThe keeper came upstairs with a second stool. She watched me rub out the triangle and draw it again. Before you use another sheet, she said, write down when you began. I had spent twenty minutes finding my bearings. The chimney now stood a little to one side of the lowest light. The mistake was worth keeping. We drew a small circle around the first observation and left its successor open, then added the times beside the two shapes.\n\nAt the west end of the landing the wind had gone round to the north. Now and then the loose page lifted off the table. I laid the ribbon across the outer corner and opened the atlas to the circular plate. We turned the book until the arrangement on the paper agreed with the one above our heads. A road can be followed from either end, but a drawing fitted to a particular window must first be turned to face that window.\n\nWe moved the lamp behind the sill and sat quietly. Another light appeared inside the narrow triangle. A little later I could see two more on its western edge. The same patch that had seemed almost empty at the start of the watch now seemed crowded. To record the change I used the second column of my sheet. I kept the first one as it was. Six carefully observed points told me more about the evening than six points copied from the plate.\n\nBy half past nine a thin veil of cloud had reached the ridge. The far side of the triangle disappeared first. I drew the outline of the cloud with a broken pencil line and wrote the time at which the last point went out of sight. The keeper marked a place farther along the rail from which the patch remained clear for another minute. There was room in the lower margin for both observations.\n\nOn the following night I brought the same book and sat on the same stool. The mill lamp was out. A white towel on a line served in its place, just visible against the roof, and the chimney showed black behind it. I could find our triangle without the plate. Before turning back to the earlier drawing, I made a fresh one. Only then did I lay the two pages side by side and look for the differences.\n\nA month later the paper had acquired a soft crease at the corner where the ribbon crossed it. I had noted rain three times, fog once, and several evenings when the watch ended early because our fingers were cold. Every entry had a date, a time, and a mark for the direction of the wind. The least elaborate drawing brought back the sound of the gate below our landing. That, more than the neatness of its lines, made it worth binding into the book.\n\nThis plate leaves a clear margin along the outside of the drawing. Use it for the fixed objects that belong to your own window. A ridge, an eave, or the end of a branch may be quite sufficient. Keep the first marks light, leave a little room for the second observation, and write the time before you close the cover."
+      layout: 0
+      showPageNumbers: 1
+      title:
+      body:
+      resolution: 1024
+      margin: 0.1
+      ink: {r: 0.16, g: 0.2, b: 0.19, a: 1}
+      pages:
+      - number: 2
+        bookmark: sky
+        image: {fileID: 2800000, guid: bb7131dfe4d00b3a07092289e02f2c16, type: 3}
+        suppressNumber: 1
+      - number: 3
+        bookmark: moon
+        image: {fileID: 2800000, guid: bb67b885973f0b3d0d388c9a083dc3ed, type: 3}
+        suppressNumber: 1
+    cover:
+      style: 3
+      title: ATLAS NOCTURNA
+      author: THE OBSERVATORY
+      volume: III
+      boardColor: {r: 0.07, g: 0.18, b: 0.19, a: 1}
+      spineColor: {r: 0.055, g: 0.14, b: 0.15, a: 1}
+      grain: 2
+      textureHeight: 768
+      layers:
+      - label: Outer hairlines
+        kind: 1
+        faces: 3
+        enabled: 1
+        finish: 0
+        motif: 0
+        contour: 0
+        insetMm: 5
+        lineMm: 0.46
+        repeatMm: 9
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.5}
+        sizeMm: {x: 35, y: 20}
+        bandWidthMm: 4
+        lines: 3
+        gapMm: 1.3
+        radiusMm: 9
+        rotation: 0
+        cornerMask: 15
+      - label: Pearled edge
+        kind: 0
+        faces: 3
+        enabled: 1
+        finish: 0
+        motif: 1
+        contour: 0
+        insetMm: 8.5
+        lineMm: 0.38
+        repeatMm: 2.8
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.5}
+        sizeMm: {x: 35, y: 20}
+        bandWidthMm: 1.8
+        lines: 1
+        gapMm: 1.6
+        radiusMm: 9
+        rotation: 0
+        cornerMask: 15
+      - label: Panel rule
+        kind: 1
+        faces: 3
+        enabled: 1
+        finish: 0
+        motif: 0
+        contour: 4
+        insetMm: 12
+        lineMm: 0.6
+        repeatMm: 9
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.5}
+        sizeMm: {x: 35, y: 20}
+        bandWidthMm: 4
+        lines: 1
+        gapMm: 1.6
+        radiusMm: 11
+        rotation: 0
+        cornerMask: 15
+      - label: Corner sprays
+        kind: 2
+        faces: 3
+        enabled: 1
+        finish: 0
+        motif: 7
+        contour: 0
+        insetMm: 15
+        lineMm: 0.48
+        repeatMm: 9
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.5}
+        sizeMm: {x: 26, y: 33}
+        bandWidthMm: 4
+        lines: 1
+        gapMm: 1.6
+        radiusMm: 9
+        rotation: 0
+        cornerMask: 15
+      - label: Celestial cartouche
+        kind: 3
+        faces: 3
+        enabled: 1
+        finish: 0
+        motif: 0
+        contour: 6
+        insetMm: 5
+        lineMm: 0.38
+        repeatMm: 9
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.5}
+        sizeMm: {x: 94, y: 70}
+        bandWidthMm: 4
+        lines: 2
+        gapMm: 2.6
+        radiusMm: 9
+        rotation: 0
+        cornerMask: 15
+      - label: Pole star
+        kind: 10
+        faces: 3
+        enabled: 1
+        finish: 0
+        motif: 12
+        contour: 0
+        insetMm: 5
+        lineMm: 0.38
+        repeatMm: 9
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.6}
+        sizeMm: {x: 11, y: 14}
+        bandWidthMm: 4
+        lines: 1
+        gapMm: 1.6
+        radiusMm: 9
+        rotation: 0
+        cornerMask: 15
+      - label: Atlas title
+        kind: 6
+        faces: 1
+        enabled: 1
+        finish: 0
+        motif: 0
+        contour: 0
+        insetMm: 5
+        lineMm: 0.38
+        repeatMm: 9
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.5}
+        sizeMm: {x: 91, y: 11}
+        bandWidthMm: 4
+        lines: 1
+        gapMm: 1.6
+        radiusMm: 9
+        rotation: 0
+        cornerMask: 15
+      - label: Press mark
+        kind: 7
+        faces: 1
+        enabled: 1
+        finish: 0
+        motif: 0
+        contour: 0
+        insetMm: 5
+        lineMm: 0.38
+        repeatMm: 9
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.409}
+        sizeMm: {x: 45, y: 3.8}
+        bandWidthMm: 4
+        lines: 1
+        gapMm: 1.6
+        radiusMm: 9
+        rotation: 0
+        cornerMask: 15
+      - label: Raised bands
+        kind: 5
+        faces: 4
+        enabled: 1
+        finish: 0
+        motif: 0
+        contour: 0
+        insetMm: 5
+        lineMm: 0.38
+        repeatMm: 42
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.5}
+        sizeMm: {x: 35, y: 20}
+        bandWidthMm: 4
+        lines: 3
+        gapMm: 1.6
+        radiusMm: 9
+        rotation: 0
+        cornerMask: 15
+      - label: Spine field
+        kind: 4
+        faces: 4
+        enabled: 1
+        finish: 0
+        motif: 10
+        contour: 0
+        insetMm: 2.5
+        lineMm: 0.38
+        repeatMm: 13
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.5}
+        sizeMm: {x: 35, y: 20}
+        bandWidthMm: 4
+        lines: 1
+        gapMm: 1.6
+        radiusMm: 9
+        rotation: 0
+        cornerMask: 15
+        reserveCenter: 1
+        clearAreaMm: {x: 50, y: 70}
+      - label: Spine title
+        kind: 6
+        faces: 4
+        enabled: 1
+        finish: 0
+        motif: 0
+        contour: 0
+        insetMm: 5
+        lineMm: 0.38
+        repeatMm: 9
+        relief: 0.65
+        anchor: {x: 0.5, y: 0.5}
+        sizeMm: {x: 69, y: 6}
+        bandWidthMm: 4
+        lines: 1
+        gapMm: 1.6
+        radiusMm: 9
+        rotation: 90
+        cornerMask: 15
