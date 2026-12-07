@@ -1,0 +1,130 @@
+.eye-workshop .small-row DropdownField .unity-base-popup-field__input,
+.eye-workshop .small-row .unity-base-text-field__input {
+    min-height: 22px;
+    background-image: none;
+    background-color: rgb(34,45,56);
+    border-color: rgb(68,83,96);
+    border-width: 1px;
+    border-radius: 4px;
+    color: rgb(237,242,245);
+}
+.eye-workshop .small-row .unity-base-text-field__input {
+    padding: 0 7px;
+    -unity-text-align: middle-right;
+}
+.eye-workshop .small-row .unity-text-element,
+.eye-workshop .small-row .unity-base-text-field {
+    --unity-selection-color: rgba(189,137,86,0.72);
+    --unity-cursor-color: rgb(250,205,153);
+}
+.eye-workshop .small-row DropdownField:hover .unity-base-popup-field__input,
+.eye-workshop .small-row .unity-base-text-field:hover .unity-base-text-field__input {
+    background-color: rgb(43,56,68);
+    border-color: rgb(96,113,127);
+}
+.eye-workshop .small-row DropdownField:checked .unity-base-popup-field__input,
+.eye-workshop .small-row DropdownField:active .unity-base-popup-field__input,
+.eye-workshop .small-row DropdownField:focus .unity-base-popup-field__input,
+.eye-workshop .small-row .unity-base-text-field:focus .unity-base-text-field__input,
+.eye-workshop .small-row .unity-base-text-field__input:focus {
+    border-color: rgb(225,167,105);
+}
+.eye-workshop .small-row DropdownField .unity-base-popup-field__arrow {
+    background-image: none;
+    background-color: transparent;
+    width: 6px;
+    min-width: 6px;
+    height: 6px;
+    margin: 0 4px 3px 8px;
+    border-width: 0 1.5px 1.5px 0;
+    border-color: rgb(193,205,215);
+    rotate: 45deg;
+}
+.eye-workshop .small-row DropdownField:checked .unity-base-popup-field__arrow,
+.eye-workshop .small-row DropdownField:active .unity-base-popup-field__arrow {
+    rotate: -135deg;
+    margin-top: 4px;
+    border-color: rgb(244,193,135);
+}
+
+/* Foldout uses a Toggle internally. Restore its disclosure arrow even with the shared checkbox skin. */
+.eye-workshop .fold .unity-foldout__toggle .unity-foldout__checkmark {
+    width: 7px;
+    min-width: 7px;
+    height: 7px;
+    min-height: 7px;
+    margin: 0 9px 1px 3px;
+    background-image: none;
+    background-color: transparent;
+    border-width: 0 1.5px 1.5px 0;
+    border-radius: 0;
+    border-color: rgb(188,202,214);
+    rotate: -45deg;
+}
+.eye-workshop .fold .unity-foldout__toggle:checked .unity-foldout__checkmark {
+    rotate: 45deg;
+    margin-bottom: 4px;
+    border-color: rgb(235,177,114);
+}
+.eye-workshop .inspector Toggle:hover .unity-toggle__checkmark { border-color: rgb(140,157,172); }
+.eye-workshop .inspector Toggle:focus .unity-toggle__checkmark { border-color: rgb(235,177,114); }
+.eye-workshop .swatches > Button { border-width: 1px; border-color: rgba(204,214,220,0.28); }
+.eye-workshop .swatches > Button:hover { border-color: rgb(205,217,226); }
+.eye-workshop .swatches > Button.active-color { border-width: 2px; border-color: rgb(244,180,111); }
+.eye-workshop .swatches > Button:focus,
+.eye-workshop.local-controls .swatches > Button:focus,
+.eye-workshop .swatches > Button.active-color:focus { border-width: 2px; border-color: rgb(246,249,252); }
+
+/* The framework supplies these states in projects using its shared Sample Controls.uss. */
+.eye-workshop.local-controls Button { border-width: 1px; border-color: rgb(51,62,73); border-radius: 5px; }
+.eye-workshop.local-controls Button:hover { background-color: rgb(46,58,70); border-color: rgb(81,92,104); }
+.eye-workshop.local-controls Button:active,
+.eye-workshop.local-controls Button.chosen {
+    background-color: rgb(108,76,50); border-color: rgb(151,107,69); color: rgb(255,240,219);
+}
+.eye-workshop.local-controls Button.primary {
+    background-color: rgb(218,158,96); border-color: rgb(235,178,116); color: rgb(26,29,34); -unity-font-style: bold;
+}
+.eye-workshop.local-controls Button.primary:hover { background-color: rgb(237,179,116); }
+.eye-workshop.local-controls Button:focus { border-color: rgb(235,177,114); }
+.eye-workshop.local-controls Button:disabled { opacity: 0.52; }
+.eye-workshop.local-controls .studio-shelf Button.active-preset { border-color: rgb(230,165,94); }
+.eye-workshop.local-controls .studio-shelf Button.active-preset .preset-title { color: rgb(245,191,127); }
+.eye-workshop.local-controls .studio-shelf Button.preset:focus { border-color: rgb(250,215,167); }
+.eye-workshop.local-controls .fallback-slider .unity-base-slider__tracker {
+    height: 4px; border-width: 0; border-radius: 2px; background-image: none; background-color: rgb(61,76,89);
+}
+.eye-workshop.local-controls .fallback-slider .unity-base-slider__dragger {
+    width: 8px; height: 15px; margin-top: -7.5px; border-radius: 3px; border-width: 0;
+    background-image: none; background-color: rgb(231,167,105);
+}
+.eye-workshop.local-controls .fallback-slider .unity-base-slider__dragger-border { border-width: 0; background-color: transparent; }
+.eye-workshop.local-controls .fallback-slider .unity-base-text-field__input {
+    background-color: rgb(34,45,56); color: rgb(237,242,245); border-width: 0; border-radius: 3px;
+}
+.eye-workshop.local-controls .inspector > Toggle .unity-toggle__checkmark,
+.eye-workshop.local-controls .unity-scroll-view__content-container > Toggle .unity-toggle__checkmark {
+    width: 15px; height: 15px; min-width: 15px; min-height: 15px;
+    background-image: none; background-color: rgb(27,36,46);
+    border-width: 1px; border-radius: 3px; border-color: rgb(75,89,102);
+}
+.eye-workshop.local-controls .unity-scroll-view__content-container > Toggle:checked .unity-toggle__checkmark {
+    background-color: rgb(231,167,105); border-width: 3px; border-color: rgb(82,63,48);
+}
+.eye-workshop.local-controls .inspector .unity-scroller--vertical {
+    width: 6px; min-width: 6px; max-width: 6px; margin: 0 0 0 2px; padding: 0;
+}
+.eye-workshop.local-controls .inspector .unity-scroller--vertical .unity-repeat-button { display: none; }
+.eye-workshop.local-controls .inspector .unity-scroller--vertical Slider,
+.eye-workshop.local-controls .inspector .unity-scroller--vertical .unity-base-slider__input,
+.eye-workshop.local-controls .inspector .unity-scroller--vertical .unity-base-slider__drag-container {
+    width: 6px; min-width: 0; max-width: 6px; margin: 0; padding: 0;
+}
+.eye-workshop.local-controls .inspector .unity-scroller--vertical .unity-base-slider__tracker {
+    width: 6px; border-width: 0; background-color: rgb(21,29,39);
+}
+.eye-workshop.local-controls .inspector .unity-scroller--vertical .unity-base-slider__dragger,
+.eye-workshop.local-controls .inspector .unity-scroller--vertical .unity-base-slider__dragger-border {
+    width: 5px; min-width: 0; max-width: 5px; margin: 0; padding: 0;
+    border-width: 0; border-radius: 3px; background-color: rgb(77,94,107);
+}

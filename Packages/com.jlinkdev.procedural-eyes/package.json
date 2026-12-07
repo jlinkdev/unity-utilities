@@ -1,0 +1,21 @@
+{
+  "name": "com.jlinkdev.procedural-eyes",
+  "displayName": "jlinkdev Procedural Eyes",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "description": "Build seeded human, animal, compound and imaginary eyes, and drive their gaze and pupils from a shared controller.",
+  "author": { "name": "Justin Link" },
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.0.3",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Eye Workshop",
+      "description": "Shape floating eyes and inspect how a linked group tracks a moving target.",
+      "path": "Samples~/Eye Workshop"
+    }
+  ]
+}

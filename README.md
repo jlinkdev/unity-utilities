@@ -33,6 +33,7 @@ and gameplay.
 | [Procedural Meshes](Packages/com.jlinkdev.procedural-meshes/README.md) | Unity 6.0 | Generate mesh assets from configurable primitives with UV and pivot controls. |
 | [Procedural Nebulae](Packages/com.jlinkdev.procedural-nebulae/README.md) | Unity 6.0, URP 17.0.3, Render Graph, desktop compute shaders | Generate seeded volumetric clouds lit by movable stars. |
 | [Procedural Books](Packages/com.jlinkdev.procedural-books/README.md) | Unity 6.0 | Bind and tool static or interactive books with printed spreads and animated page turns. |
+| [Procedural Eyes](Packages/com.jlinkdev.procedural-eyes/README.md) | Unity 6.0, URP | Generate individual eyes from five species presets and coordinate group gaze and pupil response. |
 | [Procedural Picture Frames](Packages/com.jlinkdev.procedural-frames/README.md) | Unity 6.0 | Shape rectangular and oval picture frames with sculpted moulding and OBJ export. |
 | [Procedural Plants](Packages/com.jlinkdev.procedural-plants/README.md) | Unity 6.0 | Grow seeded houseplants with optional watering and propagation. |
 | [Procedural Pots](Packages/com.jlinkdev.procedural-pots/README.md) | Unity 6.0 | Shape vessels on a virtual turntable and generate meshes from editable recipes. |

@@ -1,0 +1,5 @@
+{
+  "name": "jlinkdev.ProceduralEyes.EditableSamples",
+  "rootNamespace": "JLink.Eyes.Workshop",
+  "references": [ "jlinkdev.ProceduralEyes" ]
+}

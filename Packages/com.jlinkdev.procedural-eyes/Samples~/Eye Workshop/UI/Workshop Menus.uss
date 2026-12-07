@@ -1,0 +1,86 @@
+/* Native dropdowns live alongside the UIDocument at the root of the workshop panel. */
+.unity-base-dropdown .unity-base-dropdown__container-outer {
+    min-width: 152px;
+    background-image: none;
+    background-color: rgb(25,34,44);
+    border-width: 1px;
+    border-color: rgb(81,96,109);
+    border-radius: 5px;
+    padding: 3px;
+}
+.unity-base-dropdown .unity-base-dropdown__container-inner {
+    background-image: none;
+    background-color: transparent;
+    border-width: 0;
+    padding: 0;
+}
+.unity-base-dropdown .unity-base-dropdown__item {
+    min-height: 23px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 5px;
+    background-image: none;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 3px;
+}
+.unity-base-dropdown .unity-base-dropdown__item-content {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    background-color: transparent;
+}
+.unity-base-dropdown .unity-base-dropdown__label {
+    flex-shrink: 1;
+    min-width: 0;
+    color: rgb(232,237,242);
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+    margin: 0; padding: 0;
+}
+.unity-base-dropdown .unity-base-dropdown__item:checked { background-color: rgb(75,57,43); }
+.unity-base-dropdown .unity-base-dropdown__item:checked .unity-base-dropdown__label { color: rgb(252,218,177); }
+.unity-base-dropdown .unity-base-dropdown__item:hover { background-color: rgb(52,67,80); }
+.unity-base-dropdown .unity-base-dropdown__item:checked:hover { background-color: rgb(98,72,51); }
+.unity-base-dropdown .unity-base-dropdown__checkmark {
+    display: flex;
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 5px; min-width: 5px; max-width: 5px;
+    height: 9px; min-height: 9px; max-height: 9px;
+    margin: 0 9px 3px 4px;
+    background-image: none;
+    background-color: transparent;
+    border-width: 0 2px 2px 0;
+    border-color: rgb(241,186,125);
+    rotate: 45deg;
+    opacity: 0;
+}
+.unity-base-dropdown .unity-base-dropdown__item:checked .unity-base-dropdown__checkmark { opacity: 1; }
+
+/* Dropdown choices are single-line. The vertical gutter remains usable for
+   a taller list on a short screen, without reserving the native arrow buttons. */
+.unity-base-dropdown .unity-scroller--horizontal {
+    display: none; height: 0; min-height: 0; max-height: 0; margin: 0; padding: 0; overflow: hidden;
+}
+.unity-base-dropdown .unity-scroller--vertical {
+    width: 5px; min-width: 5px; max-width: 5px; margin: 0 0 0 2px; padding: 0;
+}
+.unity-base-dropdown .unity-scroller--vertical .unity-repeat-button { display: none; }
+.unity-base-dropdown .unity-scroller--vertical Slider,
+.unity-base-dropdown .unity-scroller--vertical .unity-base-slider__input,
+.unity-base-dropdown .unity-scroller--vertical .unity-base-slider__drag-container {
+    width: 5px; min-width: 0; max-width: 5px; margin: 0; padding: 0;
+}
+.unity-base-dropdown .unity-scroller--vertical .unity-base-slider__tracker {
+    width: 5px; border-width: 0; background-image: none; background-color: rgb(21,29,39);
+}
+.unity-base-dropdown .unity-scroller--vertical .unity-base-slider__dragger,
+.unity-base-dropdown .unity-scroller--vertical .unity-base-slider__dragger-border {
+    width: 4px; min-width: 0; max-width: 4px; margin: 0; padding: 0;
+    border-width: 0; border-radius: 2px; background-image: none; background-color: rgb(77,94,107);
+}

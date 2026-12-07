@@ -1,0 +1,5 @@
+{
+  "name": "jlinkdev.ProceduralEyes.Editor",
+  "references": ["jlinkdev.ProceduralEyes"],
+  "includePlatforms": ["Editor"]
+}

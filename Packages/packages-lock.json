@@ -83,6 +83,16 @@
         "com.unity.modules.imgui": "1.0.0"
       }
     },
+    "com.jlinkdev.procedural-eyes": {
+      "version": "file:com.jlinkdev.procedural-eyes",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.render-pipelines.universal": "17.0.3",
+        "com.unity.modules.uielements": "1.0.0",
+        "com.unity.modules.jsonserialize": "1.0.0"
+      }
+    },
     "com.jlinkdev.procedural-frames": {
       "version": "file:com.jlinkdev.procedural-frames",
       "depth": 0,

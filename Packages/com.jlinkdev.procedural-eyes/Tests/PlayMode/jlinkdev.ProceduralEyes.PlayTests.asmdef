@@ -1,0 +1,6 @@
+{
+    "name": "jlinkdev.ProceduralEyes.PlayTests",
+    "references": ["jlinkdev.ProceduralEyes"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}

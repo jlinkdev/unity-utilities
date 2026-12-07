@@ -1,0 +1,7 @@
+{
+    "name": "jlinkdev.ProceduralEyes.EditorTests",
+    "references": ["jlinkdev.ProceduralEyes"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}
