@@ -106,12 +106,64 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
                 foreach (var message in ShaderUtil.GetShaderMessages(shader))
                     Require(message.severity != UnityEditor.Rendering.ShaderCompilerMessageSeverity.Error, shaderName + ": " + message.message);
             }
+            var pathResult = CheckObliqueTransmission(body, camera, profile);
             string report = $"Unity {Application.unityVersion}; URP {UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(UniversalRenderPipeline).Assembly).version}; " +
                 $"{SystemInfo.operatingSystem}; {SystemInfo.graphicsDeviceType}; {SystemInfo.graphicsDeviceName}\n" +
-                $"PASS dry, submerged, curved split, orthographic, rolled, outside, bottom masks. CPU/GPU mismatches {mismatches}/{checkedPixels}.\n";
+                $"PASS dry, submerged, curved split, orthographic, rolled, outside, bottom masks. CPU/GPU mismatches {mismatches}/{checkedPixels}.\n" +
+                pathResult;
             File.WriteAllText(Path.Combine(CaptureDirectory, "results.txt"), report);
             Debug.Log("[Water Validation] " + report);
             UnityEngine.Object.DestroyImmediate(profile);
+        }
+
+        static string CheckObliqueTransmission(WaterBody body, Camera camera, WaterProfile profile)
+        {
+            // The same opaque surface is viewed through 6 m and 12 m of water in a 5 m deep pool.
+            // Moving the side closer then gives both positions the same length of submerged ray.
+            var poolCenter = new Vector3(350f, 0f, 350f);
+            body.transform.position = poolCenter;
+            body.Size = new Vector2(40f, 40f);
+            body.Depth = 5f;
+            profile.Waves = System.Array.Empty<WaveSettings>();
+            profile.Absorption = new Vector3(.22f, .02f, .02f);
+            profile.Density = profile.FoamStrength = profile.CausticsStrength = profile.ReflectedCausticsStrength = 0;
+            profile.Refraction = profile.DetailNormalStrength = 0;
+            profile.ShallowColor = profile.DeepColor = Color.black;
+            body.Rebuild();
+            camera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
+            camera.transform.rotation = Quaternion.Euler(18f, 0f, 0f);
+            var ray = camera.transform.forward;
+            camera.transform.position = poolCenter - 3f * ray;
+            var target = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var material = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            try
+            {
+                material.SetColor("_BaseColor", Color.white);
+                target.GetComponent<Renderer>().sharedMaterial = material;
+                target.transform.rotation = camera.transform.rotation;
+                target.transform.localScale = new Vector3(4f, 4f, .05f);
+                float At(float length, string name)
+                {
+                    target.transform.position = poolCenter + length * ray;
+                    var pixels = Capture(camera, name, 96, 64);
+                    return pixels[32 * 96 + 48].r / 255f;
+                }
+                float near = At(6f, "oblique-6m");
+                float far = At(12f, "oblique-12m");
+                Require(near - far > .06f, $"Oblique transmission stops attenuating beyond basin depth: {near}, {far}.");
+                body.Size = new Vector2(40f, 8f);
+                body.Rebuild();
+                float outsideNear = At(6f, "past-side-6m");
+                float outsideFar = At(12f, "past-side-12m");
+                Require(Mathf.Abs(outsideNear - outsideFar) < .02f && outsideNear > near + .02f,
+                    $"Transmission must stop at the finite pool side: {outsideNear}, {outsideFar}, in-pool {near}.");
+                return $"PASS oblique red transmission at 6/12 m: {near:F3}/{far:F3}. Beyond the pool side: {outsideNear:F3}/{outsideFar:F3}.\n";
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(target);
+                UnityEngine.Object.DestroyImmediate(material);
+            }
         }
 
         static Color32[] Capture(Camera camera, string name, int width, int height)
@@ -123,7 +175,8 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
             try
             {
                 var request = new UniversalRenderPipeline.SingleCameraRequest { destination = target };
-                VolumeManager.instance.Update(camera.transform, camera.GetUniversalAdditionalCameraData().volumeLayerMask);
+                var data = camera.GetUniversalAdditionalCameraData();
+                VolumeManager.instance.Update(data.volumeTrigger ? data.volumeTrigger : camera.transform, data.volumeLayerMask);
                 RenderPipeline.SubmitRenderRequest(camera, request);
                 RenderTexture.active = target;
                 image.ReadPixels(new Rect(0, 0, width, height), 0, 0); image.Apply();

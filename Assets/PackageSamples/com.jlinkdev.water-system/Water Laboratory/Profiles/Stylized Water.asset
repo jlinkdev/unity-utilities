@@ -42,3 +42,9 @@ MonoBehaviour:
   CausticsStrength: 1
   CausticsScale: 0.75
   CausticsSpeed: 0.25
+  CausticsDispersion: 1
+  ReflectedCausticsStrength: 0
+  ReflectedCausticsHeight: 3
+  ReflectedCausticsLayers:
+    serializedVersion: 2
+    m_Bits: 1

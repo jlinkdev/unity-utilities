@@ -12,11 +12,17 @@ Unity 2022.3 or newer with UI Toolkit and IMGUI. The lit grid uses URP.
 
 ## Installation
 
-In the Unity Utilities checkout this package is embedded. Use **Package Manager > Install package from disk** and select this package's `package.json` in another project. The planned Git release uses the repository subfolder and dedicated tag below.
+The Unity Utilities project already includes this package. In another project, use
+**Window > Package Manager > Install package from git URL** and paste the following
+URL. In Unity 2022.3, choose **Add package from git URL**.
 
 ```text
-https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.sample-framework#sample-framework-v0.1.0
+https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.sample-framework
 ```
+
+Use the same revision as the sample. If you pinned the other package, append the
+same `#<commit>` here. For a local checkout, use **Install package from disk** and
+select `Packages/com.jlinkdev.sample-framework/package.json`.
 
 ## Quick start
 
@@ -32,7 +38,7 @@ The **Sample Panel** scales against a 1024 × 576 reference. Use it for every pa
 
 **Amber Sconce** is a wall-mounted bronze capsule with an emissive diffuser and a warm point light. Place the prefab origin against the mounting surface, with local +Y up and +Z facing into the room. The samples use the same fixture on brackets, courtyard posts, and low bollards. In Interactive Fog, assign the prefab's child Light to the fog volume's Local Lights to illuminate the mist.
 
-The **Courtyard Stone** folder contains the neutral albedo, surface normal and roughness used in both weather laboratories. They share a physical texture scale so dry and wet stone can sit next to each other. [Stone scan credits](<Runtime/Presentation/Environment/Courtyard Stone/Source.md>)
+The **Courtyard Stone** folder contains the URP courtyard shader and neutral albedo, normal, and roughness maps. Fog Laboratory and Water Laboratory use the shader to keep tile spacing in metres across floors, risers, and walls. Adjust stone tint, joint width, and roughness per material. The rain courtyard uses the same scans for its wet surfaces. [Stone scan credits](<Runtime/Presentation/Environment/Courtyard Stone/Source.md>)
 
 ## Sample
 

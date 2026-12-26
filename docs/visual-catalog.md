@@ -6,8 +6,9 @@ one file under the package’s `Documentation~` directory.
 
 ## Capture a change
 
-1. Find the package below. Use its **Sample** instructions with the same revision as
-   the documentation. Import the registered sample in Package Manager or open the
+1. Compare changes to the sample scenes, controls, materials and shared shaders
+   with the inventory below. Use the same revision for the sample and its guide.
+   Import the registered sample in Package Manager or open the
    matching scene under `Assets/PackageSamples/<package-id>/<sample>/Scenes`.
    Follow the guide for camera and renderer setup. For the shared captions, controls
    and environments, install Sample Framework from the same checkout.
@@ -30,7 +31,8 @@ one file under the package’s `Documentation~` directory.
    records. Update both READMEs, the inventory entry and the alt text together.
    Use relative paths with exact case. Keep the package guide self-contained.
    In the root table, link the picture and title to the guide, the Unity version
-   to `#requirements` and **Install** to `#installation`.
+   to `#requirements` and **Install** to `#installation`. Check the sample files,
+   required assets and captures together in a clean checkout before publishing.
 
 ## Check before review
 
@@ -76,12 +78,12 @@ package’s requirements for supported configurations.
   `impact.webp` · `stress-wall.jpg`
 
 - [Volumetric Fog and Rain](../Packages/com.jlinkdev.volumetric-fog-and-rain/README.md) · **Mist Sanctuary** · `mist-sanctuary.jpg`<br>
-  Watch the first walk across the hall. Open Fog Laboratory and Rain Laboratory separately for the courtyard views.<br>
+  Watch the first walk across the hall. Open Fog Laboratory and Rain Laboratory separately. Install Sample Framework to check the shared Courtyard Stone shader in Fog Laboratory.<br>
   `mist-wake.webp` · `fog-laboratory.jpg` · `rain-shelter.jpg`
 
-- [Water System](../Packages/com.jlinkdev.water-system/README.md) · **Water Laboratory** · `Images/laboratory.jpg`<br>
-  Use Calm above the water, then sweep the height slider below the surface and back. The validation stills use fixed views.<br>
-  `dive.webp` · `Images/waterline.png`
+- [Water System](../Packages/com.jlinkdev.water-system/README.md) · **Water Laboratory** · `Images/courtyard.jpg`<br>
+  Begin at Waterline with the nearest case crossing the surface. Select **Above**, **Below** and **Waterline** for `courtyard-dive.webp`. Let each move finish.<br>
+  Keep the three full-size views under `Images/` in sync with the package’s `validation.md` record.
 
 - [Procedural Nebulae](../Packages/com.jlinkdev.procedural-nebulae/README.md) · **Starlit Passage** · `starlit-passage.png`<br>
   Use the opening flight view. Capture one eight-second slide in **Tidal Veil** at 1:1. Compare **Shoulders and Pockets** with **Shoulder Surface Detail** at the same camera position.<br>

@@ -48,6 +48,8 @@ namespace jlinkdev.UnityUtilities.WaterSystem
         [Header("Underwater")]
         public Color FogColor = new Color(0.045f, 0.30f, 0.36f, 1f);
         [Min(0f)] public float Density = 0.075f;
+        [Tooltip("Dim the scattered light with depth and soften caustic detail along longer underwater sightlines. Density controls the strength.")]
+        public bool DepthDependentScattering;
         [Range(0f, 1f)] public float UnderwaterSaturation = 0.65f;
         [Range(0f, 0.02f)] public float Distortion = 0.0015f;
 
@@ -61,6 +63,14 @@ namespace jlinkdev.UnityUtilities.WaterSystem
         [Range(0f, 3f)] public float CausticsStrength = 0.45f;
         [Min(0.01f)] public float CausticsScale = 0.5f;
         public float CausticsSpeed = 0.35f;
+        [Range(0f, 1f), Tooltip("Color separation on submerged highlights and Art Directed wall folds. Zero gives neutral illumination.")]
+        public float CausticsDispersion = 1f;
+        [Range(0f, 3f), Tooltip("Sunlight reflected up from this water onto opaque receivers. Zero disables the receiver pass.")]
+        public float ReflectedCausticsStrength;
+        [Min(0.01f), Tooltip("Height in metres over which Wave Driven wall caustics fade out. Art Directed uses each scene patch's bounds.")]
+        public float ReflectedCausticsHeight = 3f;
+        [Tooltip("GameObject layers of opaque geometry that can receive reflected caustics.")]
+        public LayerMask ReflectedCausticsLayers = 1;
 
         public float MaximumDisplacement
         {

@@ -12,6 +12,9 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Editor
         {
             DrawDefaultInspector();
             var body = (WaterBody)target;
+            var wallMode = serializedObject.FindProperty("wallCausticsMode");
+            if (!wallMode.hasMultipleDifferentValues && body.WallCausticsMode == WallCausticsMode.ArtDirected)
+                DrawWallPatches(body);
             if (serializedObject.FindProperty("profile").objectReferenceValue == null)
                 EditorGUILayout.HelpBox("Assign a Water Profile to customize the water. Presets are available under Assets > Create > jlinkdev > Water System.", MessageType.Info);
             if (Quaternion.Angle(body.transform.rotation, Quaternion.identity) > 0.01f || (body.transform.lossyScale - Vector3.one).sqrMagnitude > 0.0001f)
@@ -44,6 +47,38 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Editor
                     EditorUtility.SetDirty(selectedBody);
                 }
             }
+        }
+
+        void DrawWallPatches(WaterBody body)
+        {
+            serializedObject.Update();
+            var patches = serializedObject.FindProperty("wallCausticPatches");
+            EditorGUILayout.PropertyField(patches, true);
+            if (patches.arraySize == 0)
+                EditorGUILayout.HelpBox("Place a patch on a wall with its blue (+Z) axis facing the pool. Its size sets the illuminated area.", MessageType.Info);
+            else if (patches.arraySize > WaterBody.MaximumWallCausticPatches)
+                EditorGUILayout.HelpBox("Rendering uses the first eight enabled patches with positive size and strength.", MessageType.Info);
+            serializedObject.ApplyModifiedProperties();
+
+            if (targets.Length != 1 || EditorUtility.IsPersistent(body) || !GUILayout.Button("Add Wall Caustic Patch")) return;
+            Undo.IncrementCurrentGroup();
+            int group = Undo.GetCurrentGroup();
+            Undo.SetCurrentGroupName("Add Wall Caustic Patch");
+            var go = new GameObject("Wall Caustic Patch");
+            Undo.RegisterCreatedObjectUndo(go, "Create Wall Caustic Patch");
+            Undo.SetTransformParent(go.transform, body.transform, "Parent Wall Caustic Patch");
+            Undo.RecordObject(go.transform, "Place Wall Caustic Patch");
+            go.transform.SetLocalPositionAndRotation(new Vector3(0f, 1.5f, .5f * body.Size.y), Quaternion.Euler(0f, 180f, 0f));
+            var patch = Undo.AddComponent<WaterCausticPatch>(go);
+            serializedObject.Update();
+            // Fill the first empty reference so removals and prefab overrides retain their order.
+            int index = 0;
+            while (index < patches.arraySize && patches.GetArrayElementAtIndex(index).objectReferenceValue != null) index++;
+            if (index == patches.arraySize) patches.arraySize++;
+            patches.GetArrayElementAtIndex(index).objectReferenceValue = patch;
+            serializedObject.ApplyModifiedProperties();
+            Undo.CollapseUndoOperations(group);
+            Selection.activeGameObject = go;
         }
 
         [DrawGizmo(GizmoType.Selected | GizmoType.Active)]

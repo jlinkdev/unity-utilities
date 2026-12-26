@@ -16,7 +16,7 @@
   "samples": [
     {
       "displayName": "Water Laboratory",
-      "description": "A self-contained pool scene with three water presets, a controllable waterline camera, submerged geometry, floating props, and scoped URP setup.",
+      "description": "Explore a realtime courtyard pool from above, at the waterline, and below. Three buoyant cases float over the tiled steps and depth markers. Uses the companion Sample Framework for courtyard materials, fixtures, and controls.",
       "path": "Samples~/Water Laboratory"
     }
   ]

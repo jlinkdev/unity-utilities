@@ -7,6 +7,7 @@ using jlinkdev.UnityUtilities.WaterSystem.EditableSamples;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UIElements;
 
 namespace jlinkdev.UnityUtilities.WaterSystem.Development
 {
@@ -44,6 +45,8 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
             public int physicsObservations;
             public int maskComparedPixels;
             public int maskMismatches;
+            public int causticComparedPixels;
+            public int causticLitPixels;
             public List<string> supportedShaders = new List<string>();
             public List<PropResult> floatingProps = new List<PropResult>();
             public List<CaptureResult> captures = new List<CaptureResult>();
@@ -56,6 +59,8 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
         private WaterProfile frozenProfile;
         private WaterProfile originalProfile;
         private float startedAt;
+        private int displayedFrames;
+
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
@@ -109,15 +114,60 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
             Require(laboratory.FloatingProps != null && laboratory.FloatingProps.Length == 3, "Expected exactly three configured floating props.");
             Require(laboratory.ViewCamera.TryGetComponent<WaterCameraPass>(out var local) && local.feature, "The sample camera needs its water feature.");
 
+            // Keep the normal player camera and its OnAwake probe rendering to the backbuffer. SingleCameraRequest
+            // on an LDR target skips the ordinary player frame and clips HDR lighting before tone mapping.
+            var probe = FindFirstObjectByType<ReflectionProbe>();
+            Require(probe && probe.isActiveAndEnabled && probe.mode == ReflectionProbeMode.Realtime,
+                "Water Laboratory needs an active realtime reflection probe.");
+            RenderPipelineManager.endCameraRendering += CountDisplayedFrame;
             float warmupRealtime = Time.realtimeSinceStartup;
             float warmupSimulation = Time.time;
-            while (Time.realtimeSinceStartup - warmupRealtime < 3f || Time.time - warmupSimulation < 3f)
+            try
             {
-                Require(Time.realtimeSinceStartup - warmupRealtime < 45f, "Physics warm-up did not advance three simulation seconds within 45 seconds.");
-                ValidateFloatingProps(false);
-                yield return null;
+                while (Time.realtimeSinceStartup - warmupRealtime < 3f || Time.time - warmupSimulation < 3f ||
+                       displayedFrames < 2 || !probe.texture)
+                {
+                    Require(Time.realtimeSinceStartup - warmupRealtime < 20f,
+                        $"Player warm-up did not finish. Presented frames: {displayedFrames}, reflection: {probe.texture}. Run a windowed player on a rendering desktop.");
+                    ValidateFloatingProps(false);
+                    yield return null;
+                }
             }
+            finally { RenderPipelineManager.endCameraRendering -= CountDisplayedFrame; }
             ValidateFloatingProps(true);
+
+            var endOfFrame = new WaitForEndOfFrame();
+            yield return endOfFrame;
+            RecordStation("waterline", "waterline", WaterCameraState.Intersecting);
+            laboratory.ShowAbove();
+            yield return new WaitForSecondsRealtime(1.4f);
+            yield return endOfFrame;
+            RecordStation("above-water", "above", WaterCameraState.Above);
+            laboratory.ShowBelow();
+            yield return new WaitForSecondsRealtime(1.4f);
+
+            // Two presented frames at identical simulation time, with a real render between strength changes.
+            WaterProfile optics = laboratory.Water.Profile;
+            float previousStrength = optics.CausticsStrength;
+            float previousTimeScale = Time.timeScale;
+            Require(previousStrength > 0f, "The reference water profile has no submerged caustics.");
+            try
+            {
+                Time.timeScale = 0f;
+                yield return null;
+                yield return endOfFrame;
+                Color32[] lit = RecordStation("underwater", "below", WaterCameraState.Submerged);
+                optics.CausticsStrength = 0f;
+                yield return null;
+                yield return endOfFrame;
+                Color32[] unlit = ReadPresentedFrame(null);
+                ValidateVisibleCaustics(lit, unlit, Screen.width, Screen.height);
+            }
+            finally
+            {
+                optics.CausticsStrength = previousStrength;
+                Time.timeScale = previousTimeScale;
+            }
 
             // Position the camera independently of the interactive controls during captures.
             laboratory.enabled = false;
@@ -159,22 +209,57 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
 
             cameraData.renderPostProcessing = true;
             waterCamera.DebugMode = WaterDebugMode.None;
-            camera.transform.position = viewOrigin + Vector3.up * 2f;
-            camera.transform.rotation = Quaternion.Euler(12f, 0f, 0f);
-            Capture(camera, "above-water", 960, 540);
-            camera.transform.position = new Vector3(viewOrigin.x, surface, viewOrigin.z);
-            camera.transform.rotation = Quaternion.identity;
-            Capture(camera, "waterline", 960, 540);
-            camera.transform.position = viewOrigin - Vector3.up * 1.6f;
-            camera.transform.rotation = Quaternion.Euler(12f, 0f, 0f);
-            Capture(camera, "underwater", 960, 540);
-            foreach (string resource in new[] { "WaterSurface", "WaterBoundary", "WaterComposite", "WaterParticles" })
+            foreach (string resource in new[] { "WaterSurface", "WaterBoundary", "WaterComposite", "WaterReflectedCaustics", "WaterParticles" })
             {
                 Shader shader = Resources.Load<Shader>(resource);
                 Require(shader != null && shader.isSupported, "Missing or unsupported player shader: " + resource);
                 result.supportedShaders.Add(shader.name);
             }
-            yield return null; // Allow any deferred render errors to reach the logger before final status.
+            var focus = Resources.Load<Texture2DArray>("WaterCausticFocus");
+            Require(focus != null && focus.depth == 4 && focus.mipmapCount > 1, "Missing refracted or reflected caustic focus data or mipmaps in the player.");
+            // Stop producing rendering work and let the player loop retire the last camera jobs.
+            foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+                if (root != gameObject) root.SetActive(false);
+            for (int frame = 0; frame < 8; frame++) yield return null;
+        }
+
+        private void CountDisplayedFrame(ScriptableRenderContext context, Camera camera)
+        {
+            if (camera == laboratory.ViewCamera && camera.targetTexture == null) displayedFrames++;
+        }
+
+        private Color32[] RecordStation(string filename, string buttonName, WaterCameraState expectedState)
+        {
+            var document = laboratory.Document;
+            var button = document ? document.rootVisualElement.Q<Button>(buttonName + "-station") : null;
+            Require(button != null && button.ClassListContains("selected"), "Unexpected active station: " + buttonName);
+            var pixels = ReadPresentedFrame(filename);
+            Require(Mean(pixels) > .01f, "Station readback is dark: " + buttonName);
+            Require(laboratory.ViewCamera.GetComponent<WaterCamera>().State == expectedState, "Unexpected water state: " + buttonName);
+            return pixels;
+        }
+
+        private Color32[] ReadPresentedFrame(string name)
+        {
+            Texture2D image = ScreenCapture.CaptureScreenshotAsTexture();
+            try { return RecordImage(laboratory.ViewCamera, name, image); }
+            finally { Destroy(image); }
+        }
+
+        private void ValidateVisibleCaustics(Color32[] lit, Color32[] unlit, int width, int height)
+        {
+            Require(lit.Length == width * height && unlit.Length == lit.Length, "The player resized during the caustic comparison.");
+            // ReadPixels starts at the lower left. Compare the foreground stone excluding the controls.
+            for (int y = height / 12; y < height / 2; y += 2)
+                for (int x = width / 8; x < width * 9 / 10; x += 2)
+                {
+                    int index = y * width + x;
+                    Color32 a = lit[index], b = unlit[index];
+                    if (a.r - b.r >= 4 || a.g - b.g >= 4 || a.b - b.b >= 4) result.causticLitPixels++;
+                    result.causticComparedPixels++;
+                }
+            Require(result.causticLitPixels > result.causticComparedPixels * .003f,
+                $"Submerged caustics did not brighten the visible floor: {result.causticLitPixels}/{result.causticComparedPixels} pixels.");
         }
 
         private void ValidateFloatingProps(bool record)
@@ -191,6 +276,12 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
                 Require(prop.linearVelocity.sqrMagnitude < 2500f, "Floating prop speed exceeds the smoke-test stability bound: " + prop.name);
                 WaterBuoyancy buoyancy = prop.GetComponent<WaterBuoyancy>();
                 Require(buoyancy != null && buoyancy.isActiveAndEnabled && !prop.isKinematic, "Floating prop is not running buoyancy: " + prop.name);
+                if (record)
+                {
+                    float waterHeight = water.Sample(prop.position, water.SurfaceTime).Height;
+                    Require(Mathf.Abs(prop.position.y - waterHeight) < .25f && prop.transform.up.y > .8f,
+                        $"Case must settle upright across the surface: {prop.name}, centre {prop.position.y:F2}, water {waterHeight:F2}, up {prop.transform.up.y:F2}.");
+                }
                 if (record) result.floatingProps.Add(new PropResult {
                     name = prop.name, position = prop.position, linearVelocity = prop.linearVelocity,
                     angularVelocity = prop.angularVelocity, activeFloatPoints = buoyancy.ActivePointCount });
@@ -217,30 +308,52 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
         private Color32[] Capture(Camera camera, string name, int width, int height)
         {
             RenderTexture target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32) { name = name, antiAliasing = 1 };
-            Texture2D image = new Texture2D(width, height, TextureFormat.RGBA32, false);
             RenderTexture previous = RenderTexture.active;
             try
             {
                 Require(target.Create(), "Failed to allocate capture target: " + name);
                 camera.GetComponent<WaterCamera>().RefreshState();
-                VolumeManager.instance.Update(camera.transform, camera.GetUniversalAdditionalCameraData().volumeLayerMask);
+                var data = camera.GetUniversalAdditionalCameraData();
+                VolumeManager.instance.Update(data.volumeTrigger ? data.volumeTrigger : camera.transform, data.volumeLayerMask);
                 RenderPipeline.SubmitRenderRequest(camera, new UniversalRenderPipeline.SingleCameraRequest { destination = target });
-                RenderTexture.active = target;
-                image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-                image.Apply();
-                string file = Path.Combine(outputDirectory, name + ".png");
-                File.WriteAllBytes(file, image.EncodeToPNG());
-                Color32[] pixels = image.GetPixels32();
-                result.captures.Add(new CaptureResult { name = name, file = file, meanRed = Mean(pixels), cameraState = camera.GetComponent<WaterCamera>().State.ToString() });
-                return pixels;
+                return ReadCapture(camera, name, target);
             }
             finally
             {
                 RenderTexture.active = previous;
                 target.Release();
                 Destroy(target);
+            }
+        }
+
+        private Color32[] ReadCapture(Camera camera, string name, RenderTexture target)
+        {
+            var previous = RenderTexture.active;
+            var image = new Texture2D(target.width, target.height, TextureFormat.RGBA32, false);
+            try
+            {
+                RenderTexture.active = target;
+                image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                image.Apply();
+                return RecordImage(camera, name, image);
+            }
+            finally
+            {
+                RenderTexture.active = previous;
                 Destroy(image);
             }
+        }
+
+        private Color32[] RecordImage(Camera camera, string name, Texture2D image)
+        {
+            Color32[] pixels = image.GetPixels32();
+            if (name != null)
+            {
+                string file = Path.Combine(outputDirectory, name + ".png");
+                File.WriteAllBytes(file, image.EncodeToPNG());
+                result.captures.Add(new CaptureResult { name = name, file = file, meanRed = Mean(pixels), cameraState = camera.GetComponent<WaterCamera>().State.ToString() });
+            }
+            return pixels;
         }
 
         private void RecordLog(string condition, string stackTrace, LogType type)
@@ -252,6 +365,7 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
         private void Finish()
         {
             Application.logMessageReceived -= RecordLog;
+
             if (laboratory != null && originalProfile != null) laboratory.Water.Profile = originalProfile;
             if (frozenProfile != null) Destroy(frozenProfile);
             result.elapsedSeconds = Time.realtimeSinceStartup - startedAt;
@@ -262,6 +376,7 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
             summary.AppendLine("Unity " + result.unityVersion + "; " + result.graphicsApi + "; " + result.graphicsDevice);
             summary.AppendLine("Physics observations: " + result.physicsObservations + "; props: " + result.floatingProps.Count);
             summary.AppendLine("Mask mismatch: " + result.maskMismatches + "/" + result.maskComparedPixels);
+            summary.AppendLine("Submerged caustic pixels brightened: " + result.causticLitPixels + "/" + result.causticComparedPixels);
             foreach (CaptureResult capture in result.captures) summary.AppendLine(capture.name + ": mean red " + capture.meanRed.ToString("F4") + "; " + capture.cameraState);
             foreach (string error in result.errors) summary.AppendLine(error);
             try

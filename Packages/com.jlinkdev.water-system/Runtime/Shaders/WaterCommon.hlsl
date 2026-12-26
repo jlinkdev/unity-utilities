@@ -11,11 +11,12 @@ float4 _WaterWaves[8];      // normalized direction xy, amplitude z, wave number
 float4 _WaterWaveMotion[8]; // angular frequency x, phase y
 float4 _WaterShallowColor, _WaterDeepColor, _WaterFogColor, _WaterFoamColor;
 float4 _WaterAbsorption, _WaterlineColor;
-float _WaterDensity, _WaterRefraction, _WaterSmoothness;
+float _WaterDensity, _WaterRefraction, _WaterSmoothness, _WaterDepthDependentScattering;
 float _WaterFoamWidth, _WaterFoamStrength, _WaterDetailNormalStrength;
 float _WaterUnderwaterSaturation, _WaterDistortion;
 float _WaterlineWidth, _WaterlineStrength;
 float _WaterCausticsStrength, _WaterCausticsScale, _WaterCausticsSpeed;
+float _WaterCausticsDispersion, _WaterReflectedCausticsStrength, _WaterReflectedCausticsHeight;
 CBUFFER_END
 
 float WaterHeight(float2 positionXZ)
@@ -56,9 +57,10 @@ float WaterMeshHeight(float2 positionXZ)
     float2 a = _WaterOrigin.xz - _WaterSize.xy * .5 + cell * stepSize;
     float b = WaterHeight(a + float2(stepSize.x, 0));
     float c = WaterHeight(a + float2(0, stepSize.y));
-    if (f.x + f.y <= 1)
-        return WaterHeight(a) * (1 - f.x - f.y) + b * f.x + c * f.y;
-    return b * (1 - f.y) + c * (1 - f.x) + WaterHeight(a + stepSize) * (f.x + f.y - 1);
+    float diagonal = 1 - f.x - f.y;
+    float2 corner = diagonal >= 0 ? a : a + stepSize;
+    float2 edgeWeights = diagonal >= 0 ? f : 1 - f.yx;
+    return WaterHeight(corner) * abs(diagonal) + b * edgeWeights.x + c * edgeWeights.y;
 }
 
 float WaterDomainDistance(float3 positionWS)
@@ -100,38 +102,6 @@ float WaterVolumeExit(float3 origin, float3 direction)
     if (direction.y < -1e-6)
         result = min(result, max(0, (_WaterOrigin.y - _WaterOrigin.w - origin.y) / direction.y));
     return result;
-}
-
-float2 WaterHash(float2 p)
-{
-    return frac(sin(float2(dot(p, float2(127.1, 311.7)), dot(p, float2(269.5, 183.3)))) * 43758.5453);
-}
-
-// Animated Voronoi ridges stay anchored to world geometry; this is an artistic pattern, not photon tracing.
-float WaterCaustics(float3 positionWS)
-{
-    if (_WaterCausticsStrength <= 0) return 0;
-    float2 p = positionWS.xz * max(.01, _WaterCausticsScale);
-    // Warp the coordinate field to bend the ridges; unwarped Voronoi edges look like a rigid tiled floor.
-    p += .35 * float2(sin(p.y * 1.7 + _WaterTime * _WaterCausticsSpeed * .7),
-                     sin(p.x * 1.4 - _WaterTime * _WaterCausticsSpeed * .5));
-    float2 cell = floor(p), f = frac(p);
-    float first = 8, second = 8;
-    [unroll] for (int y = -1; y <= 1; y++)
-    [unroll] for (int x = -1; x <= 1; x++)
-    {
-        float2 neighbor = float2(x, y);
-        float2 random = WaterHash(cell + neighbor);
-        float2 cellPosition = .5 + .4 * sin(6.2831853 * random + _WaterTime * _WaterCausticsSpeed);
-        float2 delta = neighbor + cellPosition - f;
-        float distance = dot(delta, delta);
-        if (distance < first) { second = first; first = distance; }
-        else second = min(second, distance);
-    }
-    float ridge = 1 - smoothstep(.015, .14, second - first);
-    float depth = max(0, WaterHeight(positionWS.xz) - positionWS.y);
-    float fade = exp(-depth * max(.05, _WaterDensity) * .7) * saturate(depth * 3);
-    return ridge * ridge * fade * _WaterCausticsStrength;
 }
 
 #endif

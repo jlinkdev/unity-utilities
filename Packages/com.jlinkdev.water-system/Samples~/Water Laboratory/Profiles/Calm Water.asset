@@ -13,32 +13,49 @@ MonoBehaviour:
   m_Name: Calm Water
   m_EditorClassIdentifier:
   Waves:
-  - Direction: 30
-    Amplitude: 0.1
-    Wavelength: 5
-    Speed: 0.7
-    Phase: 0
-  - Direction: 115
-    Amplitude: 0.045
-    Wavelength: 2.7
-    Speed: 0.4
-    Phase: 1.2
+  - Direction: 34
+    Amplitude: 0.044
+    Wavelength: 3.8
+    Speed: 0.6
+    Phase: 0.2
+  - Direction: 127
+    Amplitude: 0.029
+    Wavelength: 1.9
+    Speed: 0.43
+    Phase: 1.6
+  - Direction: 16
+    Amplitude: 0.017
+    Wavelength: 1.05
+    Speed: 0.32
+    Phase: 0.8
+  - Direction: 72
+    Amplitude: 0.009
+    Wavelength: 0.71
+    Speed: 0.28
+    Phase: 2.1
   ShallowColor: {r: 0.12, g: 0.62, b: 0.65, a: 0.62}
   DeepColor: {r: 0.015, g: 0.12, b: 0.2, a: 0.95}
-  Absorption: {x: 0.18, y: 0.055, z: 0.03}
+  Absorption: {x: 0.105, y: 0.03, z: 0.025}
   Refraction: 0.008
   Smoothness: 0.9
-  DetailNormalStrength: 0.035
+  DetailNormalStrength: 0.16
   FoamColor: {r: 0.85, g: 0.98, b: 1, a: 1}
-  FoamWidth: 0.4
-  FoamStrength: 0.6
-  FogColor: {r: 0.035, g: 0.25, b: 0.31, a: 1}
-  Density: 0.055
+  FoamWidth: 0.12
+  FoamStrength: 0.42
+  FogColor: {r: 0.18, g: 0.546, b: 0.576, a: 1}
+  Density: 0.14
+  DepthDependentScattering: 1
   UnderwaterSaturation: 0.82
   Distortion: 0.0008
   WaterlineColor: {r: 0.1, g: 0.66, b: 0.69, a: 1}
-  WaterlineWidth: 3
-  WaterlineStrength: 0.6
-  CausticsStrength: 0.4
-  CausticsScale: 0.75
-  CausticsSpeed: 0.25
+  WaterlineWidth: 2.8
+  WaterlineStrength: 0.5
+  CausticsStrength: 0.88
+  CausticsScale: 3.05
+  CausticsSpeed: 0.38
+  CausticsDispersion: 1
+  ReflectedCausticsStrength: 0.16
+  ReflectedCausticsHeight: 6.5
+  ReflectedCausticsLayers:
+    serializedVersion: 2
+    m_Bits: 1

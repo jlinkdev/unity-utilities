@@ -29,7 +29,7 @@ Render rain, wet glass and interactive mist.<br>
 <a href="Packages/com.jlinkdev.volumetric-fog-and-rain/README.md#requirements">Unity 6.0</a> · URP 17.0.3 · Desktop · Prototype · <a href="Packages/com.jlinkdev.volumetric-fog-and-rain/README.md#installation">Install</a>
 </td>
 <td width="50%" valign="top">
-<a href="Packages/com.jlinkdev.water-system/README.md"><img src="Packages/com.jlinkdev.water-system/Documentation~/Images/laboratory.jpg" width="100%" alt="Water Laboratory shows three floating crates above submerged steps and a row of depth markers"></a><br>
+<a href="Packages/com.jlinkdev.water-system/README.md"><img src="Packages/com.jlinkdev.water-system/Documentation~/Images/courtyard.jpg" width="100%" alt="A floating case at the waterline of the courtyard pool, with depth markers and submerged steps below"></a><br>
 <strong><a href="Packages/com.jlinkdev.water-system/README.md">Water System</a></strong><br>
 Float objects on waves and dive underwater.<br>
 <a href="Packages/com.jlinkdev.water-system/README.md#requirements">Unity 6.0</a> · URP 17.0.3 · Desktop · <a href="Packages/com.jlinkdev.water-system/README.md#installation">Install</a>
@@ -166,9 +166,9 @@ https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.volu
 Append `#<full-commit-hash>` to pin a revision. For a local checkout, choose
 **Install package from disk** and select the package’s `package.json`.
 
-Open the installed package’s **Samples** tab to import a scene. The optional
-[Sample Framework](Packages/com.jlinkdev.sample-framework/README.md#quick-start)
-supplies shared controls and environments.
+For the materials, controls and lighting shown in the previews, install
+[Sample Framework](Packages/com.jlinkdev.sample-framework/README.md#installation)
+from the same revision first. Then import a scene from the package’s **Samples** tab.
 See the [capture guide](docs/visual-catalog.md) for the scenes behind these previews.
 
 ## About this collection

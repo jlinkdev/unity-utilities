@@ -18,4 +18,12 @@ The **Dawn Sky** material controls the morning glow and the cloud veil. **Main L
 
 ## Sample header
 
-On import, choose **Install** to use the shared fonts, icons and sample header. To install later, choose **Tools > jlinkdev > Volumetric Fog and Rain > Install Sample Framework**. For a local framework installation, use **Package Manager > Install package from disk** and select `Packages/com.jlinkdev.sample-framework/package.json` from a Unity Utilities checkout.
+For the shared courtyard materials, fonts and sample header, install Sample Framework
+from the same revision. Use **Install package from git URL** in Package Manager.
+
+```text
+https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.sample-framework
+```
+
+For a local checkout, use **Install package from disk** and select
+`Packages/com.jlinkdev.sample-framework/package.json`.

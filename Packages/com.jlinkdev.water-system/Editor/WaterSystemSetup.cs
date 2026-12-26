@@ -98,6 +98,7 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Editor
             profile.FogColor = new Color(0.035f, 0.25f, 0.31f, 1f);
             profile.Absorption = new Vector3(0.18f, 0.055f, 0.03f);
             profile.Density = 0.055f;
+            profile.DepthDependentScattering = false;
             profile.Refraction = 0.008f;
             profile.Smoothness = 0.9f;
             profile.FoamColor = new Color(0.85f, 0.98f, 1f, 1f);

@@ -7,6 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UIElements;
 
 namespace jlinkdev.UnityUtilities.WaterSystem.Development
 {
@@ -37,6 +38,7 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
                 feature.Create();
                 EditorUtility.SetDirty(feature);
             }
+            ConfigureAmbientOcclusion(renderer);
             WaterSystemSetup.SynchronizeFeatureMap(renderer);
             // Forward rendering and an intermediate color target are the baseline sample configuration.
             var serializedRenderer = new SerializedObject(renderer);
@@ -59,6 +61,14 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
             pipeline.supportsHDR = true;
             pipeline.colorGradingMode = ColorGradingMode.HighDynamicRange;
             pipeline.renderScale = 1f;
+            pipeline.maxAdditionalLightsCount = 8;
+            pipeline.shadowDistance = 27f;
+            pipeline.shadowCascadeCount = 2;
+            pipeline.cascade2Split = .42f;
+            var pipelineSettings = new SerializedObject(pipeline);
+            pipelineSettings.FindProperty("m_SoftShadowsSupported").boolValue = true;
+            pipelineSettings.FindProperty("m_ReflectionProbeBoxProjection").boolValue = true;
+            pipelineSettings.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(pipeline);
             var profiles = new WaterProfile[3];
             for (int i = 0; i < profiles.Length; i++)
@@ -68,89 +78,93 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
                 WaterSystemSetup.ApplyPreset(profiles[i], (WaterSystemSetup.WaterPreset)i);
                 EditorUtility.SetDirty(profiles[i]);
             }
+            // Short, crossing ripples break up the reflection of the overhead fins in the sheltered basin.
+            var pool = profiles[0];
+            pool.Waves = new[] {
+                new WaveSettings(34f, .044f, 3.8f, .60f, .2f),
+                new WaveSettings(127f, .029f, 1.9f, .43f, 1.6f),
+                new WaveSettings(16f, .017f, 1.05f, .32f, .8f),
+                new WaveSettings(72f, .009f, .71f, .28f, 2.1f)
+            };
+            pool.DetailNormalStrength = .16f;
+            pool.CausticsScale = 3.05f;
+            pool.CausticsStrength = .88f;
+            pool.CausticsSpeed = .38f;
+            pool.ReflectedCausticsStrength = .16f;
+            pool.ReflectedCausticsHeight = 6.5f;
+            pool.FogColor = new Color(.18f, .546f, .576f);
+            pool.Absorption = new Vector3(.105f, .030f, .025f);
+            pool.Density = .14f;
+            pool.DepthDependentScattering = true;
+            pool.WaterlineWidth = 2.8f;
+            pool.WaterlineStrength = .5f;
+            pool.FoamWidth = .12f;
+            pool.FoamStrength = .42f;
 
-            var sand = Material("Pale Sandstone", new Color(0.55f, 0.51f, 0.39f), 0.2f);
-            var slate = Material("Deep Slate", new Color(0.085f, 0.14f, 0.17f), 0.3f);
-            var tile = Material("Pool Ceramic", new Color(0.32f, 0.53f, 0.53f), 0.45f);
-            var gold = Material("Floating Amber", new Color(0.83f, 0.35f, 0.065f), 0.3f);
-            var white = Material("Reference White", new Color(0.85f, 0.9f, 0.86f), 0.3f);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             scene.name = "Water Laboratory";
-            RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.6f, 0.72f, 0.8f);
-            RenderSettings.ambientEquatorColor = new Color(0.3f, 0.4f, 0.44f);
-            RenderSettings.ambientGroundColor = new Color(0.15f, 0.2f, 0.23f);
-            RenderSettings.fog = false;
+            WaterLaboratoryCourtyard.Build();
             var volumeProfile = LoadOrCreate<VolumeProfile>(Root + "/Settings/Laboratory Grading.asset");
             var toneMapping = VolumeComponent<Tonemapping>(volumeProfile);
             toneMapping.mode.Override(TonemappingMode.ACES);
             var colorAdjustments = VolumeComponent<ColorAdjustments>(volumeProfile);
             colorAdjustments.postExposure.Override(-0.2f);
+            var bloom = VolumeComponent<Bloom>(volumeProfile);
+            bloom.intensity.Override(.10f);
+            bloom.threshold.Override(.92f);
+            bloom.scatter.Override(.58f);
             EditorUtility.SetDirty(toneMapping);
             EditorUtility.SetDirty(colorAdjustments);
+            EditorUtility.SetDirty(bloom);
             EditorUtility.SetDirty(volumeProfile);
-            var volume = new GameObject("Laboratory Color Grading").AddComponent<Volume>();
-            volume.isGlobal = true;
-            volume.sharedProfile = volumeProfile;
-            var sunlight = new GameObject("Sunlight").AddComponent<Light>();
-            sunlight.type = LightType.Directional;
-            sunlight.intensity = 2.4f;
-            sunlight.color = new Color(1f, 0.94f, 0.82f);
-            sunlight.shadows = LightShadows.Soft;
-            sunlight.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
-            var environment = new GameObject("Pool Architecture").transform;
-            Cube("Seabed", environment, new Vector3(0f, -4.15f, 0f), new Vector3(30f, 0.3f, 30f), sand);
-            Cube("Far Wall", environment, new Vector3(0f, -1.25f, 12.3f), new Vector3(27f, 5.5f, 0.7f), slate);
-            Cube("Left Wall", environment, new Vector3(-12.3f, -1.25f, 0f), new Vector3(0.7f, 5.5f, 25f), slate);
-            Cube("Right Wall", environment, new Vector3(12.3f, -1.25f, 0f), new Vector3(0.7f, 5.5f, 25f), slate);
-            Cube("Near Wall", environment, new Vector3(0f, -1.25f, -12.3f), new Vector3(27f, 5.5f, 0.7f), slate);
-            for (int i = 0; i < 6; i++)
-                Cube("Submerged Step " + (i + 1), environment, new Vector3(-6f, -3.75f + i * 0.58f, -1f + i * 1.2f), new Vector3(3.2f, 0.5f + i * 1.16f, 1.15f), tile);
-            for (int x = -4; x <= 4; x++)
-                Cube("Seabed Grid X " + x, environment, new Vector3(x * 2.5f, -3.988f, 0f), new Vector3(0.035f, 0.014f, 24f), tile);
-            for (int z = -4; z <= 4; z++)
-                Cube("Seabed Grid Z " + z, environment, new Vector3(0f, -3.987f, z * 2.5f), new Vector3(24f, 0.015f, 0.035f), tile);
-            for (int i = 0; i < 5; i++)
-            {
-                float height = 1.8f + i * 0.7f;
-                Cube("Depth Column " + (i + 1), environment, new Vector3(4.5f, -4f + height * 0.5f, -2f + i * 2.4f), new Vector3(1.1f, height, 1.1f), i % 2 == 0 ? white : tile);
-            }
-            for (int i = 0; i < 12; i++)
-                Cube("Far Wall Marker " + i, environment, new Vector3(-11f + i * 2f, 0.12f, 11.9f), new Vector3(0.07f, 1.6f, 0.05f), white);
-
-            var water = new GameObject("Water Body").AddComponent<WaterBody>();
+            var waterObject = new GameObject("Water Body");
+            waterObject.transform.position = WaterLaboratoryCourtyard.CourtyardCenter;
+            var water = waterObject.AddComponent<WaterBody>();
+            water.gameObject.layer = WaterLaboratoryCourtyard.WaterLayer;
             water.Profile = profiles[0];
-            water.Size = new Vector2(24f, 24f);
+            water.Size = new Vector2(26f, 26f);
             water.Depth = 5f;
-            water.Resolution = 96;
+            water.Resolution = 160;
+            WaterLaboratoryCourtyard.PlaceWallCaustics(water);
             water.Rebuild();
-            var floating = new Rigidbody[3];
-            for (int i = 0; i < floating.Length; i++)
-            {
-                var prop = Cube("Floating Crate " + (i + 1), null, new Vector3(-2.8f + i * 2.9f, 0.3f + i * 0.1f, 0.2f + i * 2f), new Vector3(1.15f, 0.8f, 1.15f), i == 1 ? white : gold);
-                prop.transform.rotation = Quaternion.Euler(3f * i, 18f + i * 23f, 4f * i);
-                floating[i] = prop.AddComponent<Rigidbody>();
-                floating[i].mass = 20f;
-                floating[i].interpolation = RigidbodyInterpolation.Interpolate;
-                var buoyancy = prop.AddComponent<WaterBuoyancy>();
-                buoyancy.BodyOverride = water;
-            }
-            var camera = new GameObject("Laboratory Camera", typeof(AudioListener)).AddComponent<Camera>();
+            var floating = WaterLaboratoryCourtyard.PlaceCases(water);
+            var stations = new GameObject("Camera Stations").transform;
+            var above = Station(stations, "Above", new Vector3(.15f, 1.65f, -8.85f), 13f);
+            var waterline = Station(stations, "Waterline", new Vector3(0f, 0f, -8f), 4f);
+            var below = Station(stations, "Below", new Vector3(-.1f, -1.45f, -8.35f), -8f);
+            var camera = new GameObject("Laboratory Camera").AddComponent<Camera>();
             camera.tag = "MainCamera";
-            camera.transform.position = new Vector3(0f, 1.6f, -8f);
-            camera.transform.rotation = Quaternion.Euler(9.6f, 0f, 0f);
-            camera.nearClipPlane = 0.08f;
-            camera.farClipPlane = 150f;
-            camera.fieldOfView = 65f;
-            camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color(0.47f, 0.66f, 0.77f);
+            camera.transform.SetPositionAndRotation(waterline.position, waterline.rotation);
+            camera.nearClipPlane = .22f;
+            // All three stations fit inside 27 m. URP also uses the far clip to bound this camera's shadow coverage.
+            camera.farClipPlane = 27f;
+            camera.fieldOfView = 56f;
+            camera.clearFlags = CameraClearFlags.Skybox;
             camera.allowHDR = true;
             var cameraData = camera.GetUniversalAdditionalCameraData();
+            var cameraRenderer = camera.gameObject.AddComponent<WaterLaboratoryRenderer>();
+            cameraRenderer.RendererOverride = renderer;
+            WaterLaboratoryRendererSetup.ConfigureCamera(cameraRenderer);
+            var grading = new GameObject("Laboratory Color Grading");
+            grading.transform.SetParent(stations, false);
+            grading.layer = WaterLaboratoryCourtyard.WaterLayer;
+            var bounds = grading.AddComponent<SphereCollider>();
+            bounds.isTrigger = true;
+            bounds.radius = .05f;
+            var volume = grading.AddComponent<Volume>();
+            volume.isGlobal = false;
+            volume.sharedProfile = volumeProfile;
+            cameraData.volumeLayerMask = 1 << grading.layer;
+            // A fixed trigger keeps the grade at full weight throughout camera moves, even with physics paused.
+            cameraData.volumeTrigger = grading.transform;
             cameraData.requiresDepthTexture = true;
             cameraData.requiresColorTexture = true;
             cameraData.renderPostProcessing = true;
+            cameraData.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+            cameraData.antialiasingQuality = AntialiasingQuality.High;
             camera.gameObject.AddComponent<WaterCamera>().BodyOverride = water;
             var particles = new GameObject("Suspended Water Particles").AddComponent<WaterParticles>();
+            particles.gameObject.layer = WaterLaboratoryCourtyard.WaterLayer;
             particles.BodyOverride = water;
             particles.FollowTarget = camera.transform;
             var laboratory = new GameObject("Water Laboratory Controls").AddComponent<WaterLaboratoryController>();
@@ -161,12 +175,48 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
             camera.allowMSAA = false;
             laboratory.Presets = profiles;
             laboratory.FloatingProps = floating;
+            laboratory.AboveView = above;
+            laboratory.WaterlineView = waterline;
+            laboratory.BelowView = below;
             SampleScenePresentation.Apply(scene, Root);
+            laboratory.Document = GameObject.Find("Sample Identity").GetComponent<UIDocument>();
+            // Renderer indices belong to the active project. Ship the asset reference, then resolve the native slot on open.
+            cameraData.SetRenderer(-1);
             EditorSceneManager.SaveScene(scene, Root + "/Scenes/Water Laboratory.unity");
+            cameraRenderer.ApplyRenderer(GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             PackageSamplePublisher.Publish(Root);
             Debug.Log("[Water System] Water Laboratory built and published. Project Graphics and Quality settings were not changed.");
+        }
+
+        private static void ConfigureAmbientOcclusion(UniversalRendererData renderer)
+        {
+            var occlusion = renderer.rendererFeatures.Find(item => item is ScreenSpaceAmbientOcclusion) as ScreenSpaceAmbientOcclusion;
+            if (!occlusion)
+            {
+                occlusion = ScriptableObject.CreateInstance<ScreenSpaceAmbientOcclusion>();
+                occlusion.name = "Courtyard Contact Shadows";
+                AssetDatabase.AddObjectToAsset(occlusion, renderer);
+                renderer.rendererFeatures.Add(occlusion);
+            }
+            // URP exposes these settings to its inspector through serialized fields.
+            var feature = new SerializedObject(occlusion);
+            var settings = feature.FindProperty("m_Settings");
+            settings.FindPropertyRelative("AOMethod").enumValueIndex = 1; // Interleaved gradient
+            settings.FindPropertyRelative("Source").enumValueIndex = 0; // Reconstruct normals from depth
+            settings.FindPropertyRelative("NormalSamples").enumValueIndex = 2; // High
+            settings.FindPropertyRelative("Samples").enumValueIndex = 0; // High
+            settings.FindPropertyRelative("BlurQuality").enumValueIndex = 0; // Bilateral
+            settings.FindPropertyRelative("Downsample").boolValue = false;
+            settings.FindPropertyRelative("AfterOpaque").boolValue = true;
+            settings.FindPropertyRelative("Intensity").floatValue = .55f;
+            settings.FindPropertyRelative("Radius").floatValue = .16f;
+            settings.FindPropertyRelative("Falloff").floatValue = 32f;
+            feature.ApplyModifiedPropertiesWithoutUndo();
+            occlusion.SetActive(true);
+            occlusion.Create();
+            EditorUtility.SetDirty(occlusion);
         }
 
         private static T LoadOrCreate<T>(string path) where T : ScriptableObject
@@ -188,33 +238,13 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Development
             return component;
         }
 
-        private static Material Material(string name, Color color, float smoothness)
+        private static Transform Station(Transform parent, string name, Vector3 position, float pitch)
         {
-            string path = Root + "/Materials/" + name + ".mat";
-            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (material == null)
-            {
-                material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-                material.name = name;
-                AssetDatabase.CreateAsset(material, path);
-            }
-            material.SetColor("_BaseColor", color);
-            material.SetFloat("_Smoothness", smoothness);
-            EditorUtility.SetDirty(material);
-            return material;
+            var station = new GameObject(name).transform;
+            station.SetParent(parent, false);
+            station.SetLocalPositionAndRotation(position, Quaternion.Euler(pitch, 0f, 0f));
+            return station;
         }
-
-        private static GameObject Cube(string name, Transform parent, Vector3 position, Vector3 scale, Material material)
-        {
-            var item = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            item.name = name;
-            item.transform.SetParent(parent, false);
-            item.transform.position = position;
-            item.transform.localScale = scale;
-            item.GetComponent<MeshRenderer>().sharedMaterial = material;
-            return item;
-        }
-
         private static void EnsureFolder(string path)
         {
             if (AssetDatabase.IsValidFolder(path)) return;

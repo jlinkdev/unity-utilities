@@ -125,6 +125,92 @@ namespace jlinkdev.UnityUtilities.WaterSystem.Tests
         }
 
         [Test]
+        public void WallCaustics_SwitchMethodsAndBindOnlyActiveScenePatchesToTheReceiver()
+        {
+            var method = typeof(WaterBody).GetMethod("GetReflectedCausticsMaterial",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            Assert.That(method, Is.Not.Null);
+            Material Receiver() => (Material)method.Invoke(water, null);
+
+            Assert.That(water.WallCausticsMode, Is.EqualTo(WallCausticsMode.WaveDriven));
+            var material = Receiver();
+            Assert.That(material.GetInteger("_WaterWallMode"), Is.Zero);
+            water.WallCausticsMode = WallCausticsMode.ArtDirected;
+            Assert.That(Receiver(), Is.Null);
+
+            var inactive = MakeObject("Disabled patch").AddComponent<WaterCausticPatch>();
+            inactive.enabled = false;
+            var patch = MakeObject("Active wall patch").AddComponent<WaterCausticPatch>();
+            patch.transform.SetPositionAndRotation(new Vector3(1, 2, 3), Quaternion.Euler(0, 90, 0));
+            patch.transform.localScale = new Vector3(2, 1, .5f);
+            patch.Size = new Vector3(4, 3, 2);
+            patch.Strength = .8f;
+            patch.PatternSize = 2f;
+            patch.Speed = -1f;
+            patch.Phase = 1.2f;
+            patch.Softness = .4f;
+            water.WallCausticPatches = new[] { null, inactive, patch };
+            Assert.That(Receiver(), Is.SameAs(material));
+            Assert.That(material.GetInteger("_WaterWallMode"), Is.EqualTo(1));
+            Assert.That(material.GetInteger("_WaterWallPatchCount"), Is.EqualTo(1));
+            Assert.That(material.GetVectorArray("_WaterWallPatchCenter")[0], Is.EqualTo(new Vector4(1, 2, 3, .8f)));
+            Assert.That(material.GetVectorArray("_WaterWallPatchRight")[0].w, Is.EqualTo(4f).Within(.0001f));
+            Assert.That(material.GetVectorArray("_WaterWallPatchUp")[0].w, Is.EqualTo(1.5f).Within(.0001f));
+            Assert.That(Vector4.Distance(material.GetVectorArray("_WaterWallPatchNormal")[0],
+                new Vector4(1, 0, 0, .5f)), Is.LessThan(.0001f));
+            Assert.That(material.GetVectorArray("_WaterWallPatchStyle")[0], Is.EqualTo(new Vector4(2, -1, 1.2f, .4f)));
+
+            patch.Strength = 0f;
+            Assert.That(Receiver(), Is.Null);
+            water.WallCausticsMode = WallCausticsMode.WaveDriven;
+            Assert.That(Receiver(), Is.SameAs(material));
+            Assert.That(material.GetInteger("_WaterWallPatchCount"), Is.Zero);
+            Assert.That(material.GetInteger("_WaterWallMode"), Is.Zero);
+        }
+
+        [Test]
+        public void DepthDependentScattering_RequiresOptInAndPositiveDensityOnBothRenderPaths()
+        {
+            var material = new Material(Resources.Load<Shader>("WaterSurface"));
+            cleanup.Add(material);
+            var block = new MaterialPropertyBlock();
+            const string flag = "_WaterDepthDependentScattering";
+
+            Assert.That(water.Profile.DepthDependentScattering, Is.False);
+            AssertBoundFlag(0f);
+            water.Profile.DepthDependentScattering = true;
+            water.Profile.Density = .14f;
+            AssertBoundFlag(1f);
+            water.Profile.Density = 0f;
+            AssertBoundFlag(0f);
+
+            void AssertBoundFlag(float expected)
+            {
+                water.ApplyShaderProperties(material);
+                water.ApplyShaderProperties(block);
+                Assert.That(material.GetFloat(flag), Is.EqualTo(expected));
+                Assert.That(block.GetFloat(flag), Is.EqualTo(expected));
+            }
+        }
+
+        [Test]
+        public void ProfileColors_ReachMaterialAndPropertyBlockInTheProjectColorSpace()
+        {
+            Color fog = new Color(0.043f, 0.49f, 0.54f, 0.71f);
+            water.Profile.FogColor = fog;
+            var material = new Material(Resources.Load<Shader>("WaterSurface"));
+            cleanup.Add(material);
+            var block = new MaterialPropertyBlock();
+            block.SetColor("_WaterFogColor", Color.white);
+            water.ApplyShaderProperties(material);
+            water.ApplyShaderProperties(block);
+
+            Vector4 expected = QualitySettings.activeColorSpace == ColorSpace.Linear ? fog.linear : fog;
+            Assert.That(Vector4.Distance(material.GetVector("_WaterFogColor"), expected), Is.LessThan(0.00001f));
+            Assert.That(Vector4.Distance(block.GetVector("_WaterFogColor"), expected), Is.LessThan(0.00001f));
+        }
+
+        [Test]
         public void MissingProfiles_CreateIndependentUsableDefaultsAndReleaseAfterDisabledQuery()
         {
             water.Profile = null;

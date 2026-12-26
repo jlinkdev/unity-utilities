@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.RenderGraphModule;
+using UnityEngine.Rendering.RendererUtils;
 using UnityEngine.Rendering.Universal;
 
 namespace jlinkdev.UnityUtilities.WaterSystem
@@ -16,6 +17,7 @@ namespace jlinkdev.UnityUtilities.WaterSystem
         private Material boundaryMaterial;
         private Material compositeMaterial;
         private SurfaceInputPass surfaceInputPass;
+        private ReflectedCausticsPass reflectedCausticsPass;
         private WaterPass pass;
         private readonly Plane[] frustum = new Plane[6];
 
@@ -28,6 +30,7 @@ namespace jlinkdev.UnityUtilities.WaterSystem
             boundaryMaterial = CoreUtils.CreateEngineMaterial(boundary);
             compositeMaterial = CoreUtils.CreateEngineMaterial(composite);
             surfaceInputPass = new SurfaceInputPass();
+            reflectedCausticsPass = new ReflectedCausticsPass(this);
             pass = new WaterPass(this, boundaryMaterial, compositeMaterial);
         }
 
@@ -42,7 +45,11 @@ namespace jlinkdev.UnityUtilities.WaterSystem
 
         internal void Enqueue(ScriptableRenderer renderer, Camera camera)
         {
-            if (pass == null || SelectBody(camera) == null) return;
+            if (pass == null) return;
+            var body = SelectBody(camera);
+            if (body == null) return;
+            if (body.Profile.ReflectedCausticsStrength > 0f && (camera.cullingMask & body.Profile.ReflectedCausticsLayers.value) != 0)
+                renderer.EnqueuePass(reflectedCausticsPass);
             renderer.EnqueuePass(surfaceInputPass);
             renderer.EnqueuePass(pass);
         }
@@ -85,7 +92,57 @@ namespace jlinkdev.UnityUtilities.WaterSystem
             boundaryMaterial = null;
             compositeMaterial = null;
             surfaceInputPass = null;
+            reflectedCausticsPass = null;
             pass = null;
+        }
+
+        private sealed class ReflectedCausticsPass : ScriptableRenderPass
+        {
+            private static readonly ShaderTagId[] OpaqueTags =
+            {
+                new ShaderTagId("UniversalForward"), new ShaderTagId("UniversalForwardOnly"),
+                new ShaderTagId("UniversalGBuffer"), new ShaderTagId("SRPDefaultUnlit")
+            };
+            private readonly WaterRendererFeature owner;
+
+            public ReflectedCausticsPass(WaterRendererFeature owner)
+            {
+                this.owner = owner;
+                // Lighting the opaque color before URP copies it also makes wall shimmer visible through water.
+                renderPassEvent = RenderPassEvent.AfterRenderingOpaques;
+            }
+
+            private sealed class PassData { public RendererListHandle receivers; }
+
+            public override void RecordRenderGraph(RenderGraph graph, ContextContainer frameData)
+            {
+                var camera = frameData.Get<UniversalCameraData>().camera;
+                var body = owner.SelectBody(camera);
+                if (body == null || body.Profile.ReflectedCausticsStrength <= 0f) return;
+                var material = body.GetReflectedCausticsMaterial();
+                if (material == null) return;
+
+                material.SetFloat("_WaterShadowCascadeCount", frameData.Get<UniversalShadowData>().mainLightShadowCascadesCount);
+                var resources = frameData.Get<UniversalResourceData>();
+                var culling = frameData.Get<UniversalRenderingData>().cullResults;
+                var receivers = new RendererListDesc(OpaqueTags, culling, camera)
+                {
+                    layerMask = body.Profile.ReflectedCausticsLayers,
+                    rendererConfiguration = PerObjectData.LightData,
+                    renderQueueRange = RenderQueueRange.opaque,
+                    sortingCriteria = SortingCriteria.CommonOpaque,
+                    overrideMaterial = material,
+                    overrideMaterialPassIndex = 0
+                };
+                using var builder = graph.AddRasterRenderPass<PassData>("Water reflected caustics", out var data);
+                data.receivers = graph.CreateRendererList(receivers);
+                builder.UseRendererList(data.receivers);
+                if (resources.mainShadowsTexture.IsValid())
+                    builder.UseTexture(resources.mainShadowsTexture, AccessFlags.Read);
+                builder.SetRenderAttachment(resources.activeColorTexture, 0, AccessFlags.ReadWrite);
+                builder.SetRenderAttachmentDepth(resources.activeDepthTexture, AccessFlags.Read);
+                builder.SetRenderFunc(static (PassData d, RasterGraphContext context) => context.cmd.DrawRendererList(d.receivers));
+            }
         }
 
         private sealed class SurfaceInputPass : ScriptableRenderPass
@@ -196,6 +253,8 @@ namespace jlinkdev.UnityUtilities.WaterSystem
                     builder.UseTexture(data.source, AccessFlags.Read);
                     builder.UseTexture(data.sceneDepth, AccessFlags.Read);
                     builder.UseTexture(data.boundary, AccessFlags.Read);
+                    if (resources.mainShadowsTexture.IsValid())
+                        builder.UseTexture(resources.mainShadowsTexture, AccessFlags.Read);
                     builder.SetRenderAttachment(destination, 0, AccessFlags.Write);
                     builder.SetRenderFunc((CompositeData d, RasterGraphContext context) =>
                     {

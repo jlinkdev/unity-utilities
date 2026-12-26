@@ -16,7 +16,27 @@ Shader "jlinkdev/Volumetric Fog and Rain/Samples/Courtyard Stone"
     }
     SubShader
     {
+        PackageRequirements { "com.jlinkdev.sample-framework" }
         Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
+        UsePass "jlinkdev/Samples/Courtyard Stone/COURTYARDFORWARD"
+        UsePass "jlinkdev/Samples/Courtyard Stone/SHADOWCASTER"
+        UsePass "jlinkdev/Samples/Courtyard Stone/DEPTHONLY"
+        UsePass "jlinkdev/Samples/Courtyard Stone/DEPTHNORMALS"
+    }
+    // The sample can be imported before the optional presentation framework.
+    // Keep its original metre-space stone and tint in that configuration.
+    SubShader
+    {
+        Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
+        CBUFFER_START(UnityPerMaterial)
+            half4 _StoneTint;
+            half _RoughnessOffset, _NormalStrength, _Occlusion, _GroutTone;
+            float _ScanSize, _TileSize, _JointWidth;
+        CBUFFER_END
+        ENDHLSL
         Pass
         {
             Tags { "LightMode"="UniversalForwardOnly" }
@@ -29,16 +49,12 @@ Shader "jlinkdev/Volumetric Fog and Rain/Samples/Courtyard Stone"
             #pragma multi_compile _ _FORWARD_PLUS _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
-            CBUFFER_START(UnityPerMaterial)
-                half4 _StoneTint;
-                half _RoughnessOffset, _NormalStrength, _Occlusion, _GroutTone;
-                float _ScanSize, _TileSize, _JointWidth;
-            CBUFFER_END
             TEXTURE2D(_StoneMap); SAMPLER(sampler_StoneMap);
             TEXTURE2D(_NormalMap); SAMPLER(sampler_NormalMap);
             TEXTURE2D(_RoughnessMap); SAMPLER(sampler_RoughnessMap);
@@ -121,9 +137,52 @@ Shader "jlinkdev/Volumetric Fog and Rain/Samples/Courtyard Stone"
             }
             ENDHLSL
         }
-        UsePass "Universal Render Pipeline/Lit/ShadowCaster"
-        UsePass "Universal Render Pipeline/Lit/DepthOnly"
-        UsePass "Universal Render Pipeline/Lit/DepthNormals"
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode"="ShadowCaster" }
+            ZWrite On
+            ColorMask 0
+            HLSLPROGRAM
+            #pragma target 2.0
+            #pragma vertex ShadowPassVertex
+            #pragma fragment ShadowPassFragment
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+            #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
+            ENDHLSL
+        }
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode"="DepthOnly" }
+            ZWrite On
+            ColorMask R
+            HLSLPROGRAM
+            #pragma target 2.0
+            #pragma vertex DepthOnlyVertex
+            #pragma fragment DepthOnlyFragment
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
+            ENDHLSL
+        }
+        Pass
+        {
+            Name "DepthNormals"
+            Tags { "LightMode"="DepthNormals" }
+            ZWrite On
+            HLSLPROGRAM
+            #pragma target 2.0
+            #pragma vertex DepthNormalsVertex
+            #pragma fragment DepthNormalsFragment
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthNormalsPass.hlsl"
+            ENDHLSL
+        }
     }
     Fallback Off
 }
