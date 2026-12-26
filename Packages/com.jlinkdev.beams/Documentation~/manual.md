@@ -93,4 +93,4 @@ animates the standard single-pulse shader property and reports pulse completion.
 - URP energy-beam shader with vertex displacement, flow, pulses, flicker, core, and halo controls
 - Shader Graph-compatible HLSL functions and native endpoint-mask, flow, pulse, and core/halo subgraphs
 - URP materials for lasers, plasma, tethers, electricity, tractor flow, and endpoint effects
-- Three importable samples: Beam Kit Demo, Energy Studies, and Orbital Descent
+- Three importable samples covering the Beam Laboratory, the technical Beam Kit Demo, and Orbital Descent

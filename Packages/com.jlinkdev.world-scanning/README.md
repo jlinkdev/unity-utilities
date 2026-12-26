@@ -5,7 +5,7 @@ material reveal helpers, receiver callbacks, and Timeline integration.
 
 [Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
 
-![A cyan pulse spreads across the demonstration floor and reveals a grid on walls and pillars](Documentation~/survey-cyan.jpg)
+![A Tactical Amber pulse spreads from the survey pole and climbs the nearest wall at dawn](Documentation~/Images/range-amber.jpg)
 
 ## Requirements
 
@@ -37,21 +37,30 @@ For a code-driven scan, see the complete example in the API guide.
 
 ## Sample
 
+For the shared header and controls, install **Sample Framework** from the
+same revision before importing the scene. Use **Install package from git URL** in Package Manager.
+
+```text
+https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.sample-framework
+```
+
 Import **World Scan Demo** from the package's **Samples** tab. Open
-`Scenes/World Scan Demo.unity` and press Play. Use **Emit Pulse** and **Next Profile**
-to explore spherical and cylindrical scans. The sample camera has its own Scan Camera Pass.
+`Scenes/World Scan Demo.unity` and press Play. A survey pole sends a pulse across a
+grid floor and a receding row of graphite walls at dawn. Press **Space** to emit again,
+**N** to cycle profiles, or click the view to open the controls. The sample camera has its own Scan Camera Pass.
 See the [sample guide](<Samples~/World Scan Demo/README.md>).
 
-<details>
-<summary>Follow a Survey Cyan pulse · silent loop</summary>
+The first sweep uses **Survey Cyan**. Watch the ring reach the first wall, then
+press **N** for the wider band of **Tactical Amber** shown above.
 
-![A bright ring expands from the center of the floor, leaving a cyan grid across the floor, pillars and walls](Documentation~/world-scan.webp)
+![A thin cyan ring crosses the grid and reaches the first wall of the survey range](Documentation~/Images/survey-range.jpg)
+
+<details>
+<summary>Follow the amber pulse · silent loop</summary>
+
+![An amber ring spreads from the survey pole and climbs the row of walls](Documentation~/amber-sweep.webp)
 
 </details>
-
-Choose **Next Profile** for **Tactical Amber**. The same walls pick up the orange grid as the pulse passes.
-
-![The Tactical Amber scan front draws an orange arc on the far wall and reveals a grid on the floor](Documentation~/tactical-amber.jpg)
 
 ## Limitations
 

@@ -4,6 +4,7 @@ All notable changes to this package are documented here.
 
 ## [Unreleased]
 
+- Rebuilt World Scan Demo as an open survey range with receding graphite walls, a dawn sky, and a single transmitter. Added an optional finite wake for scan profiles.
 - Standardize installation, quick start, sample, requirements, and limitations documentation; preserve detailed guidance in linked manuals.
 
 ## [0.1.0] - 2026-08-11

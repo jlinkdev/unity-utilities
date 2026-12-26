@@ -4,6 +4,11 @@ All notable changes to this package are documented here.
 
 ## [Unreleased]
 
+- Replaced Energy Studies with Beam Laboratory, a switchable five-preset chamber with a brushed titanium emitter and gunmetal absorber.
+- Added faster, higher emitter approaches and a focusing sleeve that shows the optical axis. The absorber keeps its orientation as it floats vertically.
+- Added optional airborne scatter to Trip Laser and independently moving core, sheath and eddy layers with local flicker to Mining Plasma.
+- Added pulses that travel from the emitter to the absorber along the trailing Golden Tether, independently restriking forks on Branching Lightning, and a 2.5× faster return flow on Tractor Stream.
+
 - Added capped volume tubes, orbiting filaments, source and impact accents, thermal particles, and two importable studies.
 - Added trip laser, mining plasma, golden tether, tractor, and orbital presets or prefabs.
 - Connected the Shader Graph subgraphs and added the Ribbon Flow consumer graph and material.

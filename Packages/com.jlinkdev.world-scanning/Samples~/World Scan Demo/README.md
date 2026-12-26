@@ -2,18 +2,23 @@
 
 Open `Scenes/World Scan Demo.unity` and enter Play mode.
 
-The camera orbits a purpose-built greybox scan facility. The demo emits automatically; use **Emit Pulse** to trigger another scan or **Next Profile** to switch between the spherical survey pulse and cylindrical sector pulse.
+The survey pole emits a cyan pulse across the grid at dawn. Follow the bright front from the ground onto the nearest slab. A fine lattice trails the front and fades as it passes. Watch the receiver strips on the first two slabs light up as the pulse reaches each one.
 
-Watch for five layers working together:
+The sample opens with **Survey Cyan** and repeats automatically. Click the view or press **C** to show the controls. Click outside the card or press **C** again to close it.
 
-1. The leading emissive surface band.
-2. The fading interior trail.
-3. The triplanar grid wrapping floors, walls, and props.
-4. Depth and normal accents around silhouettes and structural breaks.
-5. Material reveal nodes and receiver beacons reacting to the same runtime pulse.
+- **Emit Pulse** or **Space** restarts the current sweep.
+- **Next Profile** or **N** cycles through the spherical **Survey Cyan** and **Tactical Amber** profiles and the cylindrical **Vertical Systems Sweep**.
 
-The sample contains its own profiles, materials, volume profile, scripts, and scene. Its camera references the included Scan Feature and requests depth for the scan pass.
+The camera uses the sample's Scan Camera Pass. Each profile controls the bands, trails, triplanar grid and edge accents. Enable **Fade Trail Behind Front** on a profile to confine the wake and material reveal to the distance set by **Trail Length**.
 
 ## Sample presentation
 
-On import, choose **Install** to use the shared fonts, icons, and sample header. To install later, choose **Tools > jlinkdev > World Scanning > Install Sample Framework**. Before the release tag is published, use Package Manager's **Install package from disk** and select `Packages/com.jlinkdev.sample-framework/package.json` from a Unity Utilities checkout.
+For the shared fonts, icons and sample header, install Sample Framework
+from the same revision. Use **Install package from git URL** in Package Manager.
+
+```text
+https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.sample-framework
+```
+
+For a local checkout, use **Install package from disk** and select
+`Packages/com.jlinkdev.sample-framework/package.json`.

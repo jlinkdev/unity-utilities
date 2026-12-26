@@ -9,7 +9,7 @@ Experimental Unity packages with runnable samples. Select a preview for the guid
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="Packages/com.jlinkdev.beams/README.md"><img src="Packages/com.jlinkdev.beams/Documentation~/orbital-descent.jpg" width="100%" alt="An orbital beam strikes the basalt basin in Orbital Descent"></a><br>
+<a href="Packages/com.jlinkdev.beams/README.md"><img src="Packages/com.jlinkdev.beams/Documentation~/mining-plasma.jpg" width="100%" alt="An orange Mining Plasma beam connects a hovering emitter to a metal plate in Beam Laboratory"></a><br>
 <strong><a href="Packages/com.jlinkdev.beams/README.md">Beams</a></strong><br>
 Animate branching beams and detect contact.<br>
 <a href="Packages/com.jlinkdev.beams/README.md#requirements">Unity 6.0</a> · URP 17.0.3 · Pre-release · <a href="Packages/com.jlinkdev.beams/README.md#installation">Install</a>
@@ -43,7 +43,7 @@ Light clouds of gas and dust with movable stars.<br>
 <a href="Packages/com.jlinkdev.procedural-nebulae/README.md#requirements">Unity 6.0</a> · URP 17.0.3 · Desktop · Compute · <a href="Packages/com.jlinkdev.procedural-nebulae/README.md#installation">Install</a>
 </td>
 <td width="50%" valign="top">
-<a href="Packages/com.jlinkdev.world-scanning/README.md"><img src="Packages/com.jlinkdev.world-scanning/Documentation~/survey-cyan.jpg" width="100%" alt="A cyan pulse spreads across the demonstration floor and reveals a grid on walls and pillars"></a><br>
+<a href="Packages/com.jlinkdev.world-scanning/README.md"><img src="Packages/com.jlinkdev.world-scanning/Documentation~/Images/range-amber.jpg" width="100%" alt="A Tactical Amber pulse spreads from the survey pole and climbs the nearest wall at dawn"></a><br>
 <strong><a href="Packages/com.jlinkdev.world-scanning/README.md">World Scanning</a></strong><br>
 Reveal surfaces with expanding scan pulses.<br>
 <a href="Packages/com.jlinkdev.world-scanning/README.md#requirements">Unity 6.0</a> · URP 17.0.3 · Timeline 1.8.7 · <a href="Packages/com.jlinkdev.world-scanning/README.md#installation">Install</a>

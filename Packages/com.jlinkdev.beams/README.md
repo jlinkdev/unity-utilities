@@ -5,13 +5,14 @@ materials, and physics contact events. Gameplay behavior stays in your project.
 
 [Install](#installation) · [Quick start](#quick-start) · [Run the samples](#sample)
 
-![An orbital beam strikes the basalt basin in Orbital Descent](Documentation~/orbital-descent.jpg)
+![An orange Mining Plasma beam connects a hovering emitter to a metal plate in Beam Laboratory](Documentation~/mining-plasma.jpg)
 
 ## Requirements
 
 - Unity 6 (`6000.0` or newer).
 - URP `17.0.3` or a compatible newer version; the included materials use URP.
 - Unity Physics module (installed as a package dependency).
+- Unity UI Toolkit module for the Beam Laboratory selector (installed as a package dependency).
 - The animated samples also use Unity's built-in Animation module; the orbital sample uses Particle System.
 
 These are declared requirements, not a test matrix for every editor and platform.
@@ -38,25 +39,44 @@ Subscribe to `BeamPhysicsContacts` events when your game needs contact responses
 
 ## Sample
 
-Import **Beam Kit Demo** from the package's **Samples** tab. Open
-`Scenes/Beam Kit Demo.unity` in the imported folder and press Play. Targets animate,
-pulses trigger automatically, and the overlay displays contact counts.
-See the [sample guide](<Samples~/Beam Kit Demo/README.md>).
+For the shared header and controls, install **Sample Framework** from the
+same revision before importing the scene. Use **Install package from git URL** in Package Manager.
 
-Import [**Energy Studies**](<Samples~/Energy Studies/README.md>) for a side-by-side scene and four standalone prefabs. The trip laser has a pencil-thin red bore. Mining Plasma has a broad amber sheath, Golden Tether follows a moving target with two orbiting filaments, and Tractor Stream sends cyan bands back to the source.
+```text
+https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.sample-framework
+```
 
-![Trip Laser, Mining Plasma, Golden Tether and Tractor Stream compared on a dark background](Documentation~/energy-studies.png)
+Import **Beam Laboratory** from the package's **Samples** tab. Open
+`Scenes/Beam Laboratory.unity` and press Play. Use the buttons or keys **1–5** to switch
+the hovering emitter between Trip Laser, Mining Plasma, Golden Tether, Branching Lightning
+and Tractor Stream. The focusing sleeve stays aimed at the plate as the sphere climbs and closes in.
+Watch the golden pulses travel toward the plate and the cyan tractor rings return toward the lens.
+Each beam has a reusable prefab. [Beam Laboratory guide](<Samples~/Beam Laboratory/README.md>)
+
+<details>
+<summary>Compare all five presets · silent loop</summary>
+
+![A moving emitter cycles through Trip Laser, Mining Plasma, Golden Tether, Branching Lightning and Tractor Stream](Documentation~/beam-presets.webp)
+
+[Full demonstration · silent MP4, 20 seconds, 4 MiB](Documentation~/beam-laboratory-motion.mp4)
+
+</details>
+
+![Tractor Stream above four views of the other Beam Laboratory presets](Documentation~/beam-laboratory.jpg)
+
+**Beam Kit Demo** demonstrates moving endpoints, automatic pulses and physics contact reporting.
+[Beam Kit Demo guide](<Samples~/Beam Kit Demo/README.md>)
 
 Import [**Orbital Descent**](<Samples~/Orbital Descent/README.md>) for a sweeping column over a basalt basin. The prefab combines three tube layers, a raycast endpoint, surface glow, a cooling trail, sparks, and a drifting thermal plume. Its scene camera has a local URP bloom volume.
 
 <details>
-<summary>Watch the beam sweep across the basin · silent loop</summary>
+<summary>Watch the orbital sweep · silent loop</summary>
 
 ![The bright contact point moves across the rock, leaving a cooling trail behind it](Documentation~/orbital-descent.webp)
 
 </details>
 
-[Compare ribbon and lightning paths](Documentation~/ribbon-studies.png)
+[Orbital impact](Documentation~/orbital-descent.jpg) · [Compare ribbon and lightning paths](Documentation~/ribbon-studies.png)
 
 On a Beam Ribbon Renderer, enable **Volume Tube** for a capped cross-section with view-dependent optical thickness. Leave it off for a camera-facing ribbon. **Ribbon Flow** is an editable ribbon material and Shader Graph using all four beam subgraphs.
 

@@ -24,4 +24,12 @@ Documentation~ folder.
 
 ## Sample presentation
 
-On import, choose **Install** to use the shared fonts, icons, and sample header. To install later, choose **Tools > jlinkdev > Beams > Install Sample Framework**. Before the release tag is published, use Package Manager's **Install package from disk** and select `Packages/com.jlinkdev.sample-framework/package.json` from a Unity Utilities checkout.
+For the shared fonts, icons and sample header, install Sample Framework
+from the same revision. Use **Install package from git URL** in Package Manager.
+
+```text
+https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.sample-framework
+```
+
+For a local checkout, use **Install package from disk** and select
+`Packages/com.jlinkdev.sample-framework/package.json`.

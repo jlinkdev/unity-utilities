@@ -1,0 +1,24 @@
+.sample-identity {
+    position: absolute; top: 7px; left: 23px; height: 51px;
+    flex-direction: row; align-items: center; padding: 0 0 7px;
+    border-bottom-width: 1px; border-bottom-color: rgba(192,207,229,.25);
+}
+.sample-identity-content { flex-direction: row; align-items: center; }
+.sample-symbol {
+    width: 40px; height: 40px; margin: 0 14px 0 0; padding: 0;
+    -unity-text-align: middle-center; font-size: 34px; color: rgb(226,165,103);
+}
+.sample-package, .sample-name { margin: 0; padding: 0; }
+.sample-package { font-size: 21px; color: rgb(242,245,248); }
+.sample-name { font-size: 13px; color: rgb(178,191,205); }
+.sample-studio Button {
+    font-size: 12px; color: rgb(234,237,240); background-color: rgb(31,41,52);
+    border-width: 1px; border-color: rgb(51,62,73); border-radius: 5px;
+    margin: 2px; padding: 2px 7px; min-width: 0; min-height: 23px;
+    -unity-text-align: middle-center;
+}
+.sample-studio Button:hover { background-color: rgb(46,58,70); border-color: rgb(81,92,104); }
+.sample-studio Button:active, .sample-studio Button.selected {
+    background-color: rgb(108,76,50); border-color: rgb(151,107,69); color: rgb(255,240,219);
+}
+.sample-studio Button:focus { border-color: rgb(213,161,99); }

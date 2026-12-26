@@ -40,6 +40,15 @@ float WorldScanLine(float2 coordinate, float width)
     return max(lineMask.x, lineMask.y);
 }
 
+// Area under the flat band and its smoothstep shoulder, measured from the centre.
+float WorldScanBandIntegral(float distanceFromFront, float halfWidth, float softness)
+{
+    float magnitude = abs(distanceFromFront);
+    float t = saturate((magnitude - halfWidth) / softness);
+    float shoulderArea = softness * (t - t * t * t * (1.0 - 0.5 * t));
+    return sign(distanceFromFront) * (min(magnitude, halfWidth) + shoulderArea);
+}
+
 float WorldScanGrid(float3 positionWS, float3 normalWS, float cellSize, float lineWidth, float majorEvery, float majorIntensity)
 {
     if (cellSize <= 0.0)
@@ -99,10 +108,23 @@ WorldScanResult WorldScanEvaluate(float3 positionWS, float3 normalWS)
         }
 
         float signedDistance = distanceToOrigin - originRadius.w;
-        float band = (1.0 - smoothstep(p0.x, p0.x + p0.y, abs(signedDistance))) * shapeMask;
-        float fill = saturate((originRadius.w - distanceToOrigin) / max(p0.z, 0.0001)) * step(distanceToOrigin, originRadius.w) * shapeMask;
-        if (p0.z <= 0.0001)
-            fill = 0.0;
+        float band = 1.0 - smoothstep(p0.x, p0.x + p0.y, abs(signedDistance));
+        if (p0.z < 0.0)
+        {
+            float pixelSpan = max(fwidth(signedDistance), 0.00001);
+            // Limit the support where depth jumps between objects. Keeping the true
+            // pixelSpan divisor also attenuates unresolved lines at those silhouettes.
+            float halfPixel = min(0.5 * pixelSpan, 12.0 * (p0.x + p0.y));
+            float past = WorldScanBandIntegral(signedDistance - halfPixel, p0.x, p0.y);
+            float next = WorldScanBandIntegral(signedDistance + halfPixel, p0.x, p0.y);
+            band = saturate((next - past) / pixelSpan);
+        }
+        band *= shapeMask;
+        float trailLength = abs(p0.z);
+        float trailProgress = saturate(-signedDistance / max(trailLength, 0.0001));
+        // A negative length fades behind the front. Positive lengths fill the swept interior.
+        float fill = p0.z < 0.0 ? 1.0 - trailProgress : trailProgress;
+        fill *= signedDistance <= 0.0 && trailLength > 0.0001 ? shapeMask : 0.0;
 
         float timeOffset = _Time.y * p3.w;
         float noise = WorldScanHash(positionWS * p3.y + timeOffset);

@@ -5,6 +5,7 @@ using jlinkdev.UnityUtilities.Beams.Editor;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 namespace jlinkdev.UnityUtilities.Beams.Development
@@ -13,17 +14,31 @@ namespace jlinkdev.UnityUtilities.Beams.Development
     {
         private const string AuthoringRoot = "Assets/PackageSamples/com.jlinkdev.beams/Beam Kit Demo";
 
+        private const string LaboratoryRoot = "Assets/PackageSamples/com.jlinkdev.beams/Beam Laboratory";
+        private const string LaboratoryScene = LaboratoryRoot + "/Scenes/Beam Laboratory.unity";
+
+        [MenuItem("Tools/jlinkdev/Beams/Rebuild Beam Laboratory")]
+        public static void BuildLaboratory()
+        {
+            // A fresh batch editor starts with an untitled scene and cannot create an additive one.
+            var active = SceneManager.GetActiveScene();
+            if (Application.isBatchMode && string.IsNullOrEmpty(active.path) && !active.isDirty)
+                EditorSceneManager.OpenScene(LaboratoryScene, OpenSceneMode.Single);
+            RebuildScene(LaboratoryScene, BuildLaboratoryScene);
+            PackageSamplePublisher.Publish(LaboratoryRoot);
+        }
+
         [MenuItem("Tools/jlinkdev/Beams/Rebuild Development Content")]
         public static void BuildAll()
         {
             EnsureFolder(AuthoringRoot);
             RebuildScene($"{AuthoringRoot}/Scenes/Beam Kit Demo.unity", BuildDemoScene);
             PackageSamplePublisher.Publish(AuthoringRoot);
-            RebuildScene("Assets/PackageSamples/com.jlinkdev.beams/Energy Studies/Scenes/Energy Studies.unity", BuildEnergyStudies);
+            BuildLaboratory();
             RebuildScene(OrbitalRoot + "/Scenes/Orbital Descent.unity", BuildOrbital);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[jlinkdev Beams] Beam Kit Demo rebuilt and published to Samples~.");
+            Debug.Log("[jlinkdev Beams] Development samples rebuilt and published to Samples~.");
         }
 
         private static void RebuildScene(string path, System.Action build)
@@ -245,65 +260,36 @@ namespace jlinkdev.UnityUtilities.Beams.Development
             return AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
         }
 
-        private static void BuildEnergyStudies()
+        private static void BuildLaboratoryScene()
         {
-            const string root = "Assets/PackageSamples/com.jlinkdev.beams/Energy Studies";
-            foreach (var folder in new[] { "Scenes", "Prefabs", "Animations" }) EnsureFolder(root + "/" + folder);
+            foreach (string folder in new[] { "Scenes", "Materials", "Meshes", "Prefabs", "Settings" })
+                EnsureFolder($"{LaboratoryRoot}/{folder}");
+            BeamLaboratoryTextures.Export(LaboratoryRoot);
+
             Scene previous = SceneManager.GetActiveScene();
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
             try
             {
                 SceneManager.SetActiveScene(scene);
-                var camera = new GameObject("Study Camera", typeof(Camera)).GetComponent<Camera>();
-                camera.tag = "MainCamera";
-                camera.transform.position = new Vector3(0, 0, -8);
-                camera.clearFlags = CameraClearFlags.SolidColor;
-                camera.backgroundColor = new Color(0.018f, 0.022f, 0.037f);
-                camera.orthographic = true;
-                camera.orthographicSize = 3.25f;
-                DemoBloom(camera, root, 0.65f);
-                foreach (BeamCreationMenu.EnergyStyle style in System.Enum.GetValues(typeof(BeamCreationMenu.EnergyStyle)))
-                {
-                    GameObject beam = BeamCreationMenu.CreateEnergyBeam(style);
-                    PrefabUtility.SaveAsPrefabAssetAndConnect(beam, $"{root}/Prefabs/{beam.name}.prefab", InteractionMode.AutomatedAction);
-                    float y = 2f - (int)style * 1.32f;
-                    beam.transform.SetPositionAndRotation(new Vector3(-2.5f, y, 0), Quaternion.Euler(0, 90, 0));
-                    if (style == BeamCreationMenu.EnergyStyle.GoldenTether)
-                    {
-                        const string clipPath = root + "/Animations/Tether Motion.anim";
-                        var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
-                        if (clip == null)
-                        {
-                            clip = new AnimationClip { legacy = true };
-                            AssetDatabase.CreateAsset(clip, clipPath);
-                        }
-                        clip.wrapMode = WrapMode.PingPong;
-                        var rest = beam.transform.Find("Beam Target").localPosition;
-                        clip.SetCurve("Beam Target", typeof(Transform), "localPosition.x", AnimationCurve.Constant(0,1.6f,rest.x));
-                        clip.SetCurve("Beam Target", typeof(Transform), "localPosition.y", AnimationCurve.EaseInOut(0, -0.3f, 1.6f, 0.4f));
-                        clip.SetCurve("Beam Target", typeof(Transform), "localPosition.z", AnimationCurve.Constant(0,1.6f,rest.z));
-                        EditorUtility.SetDirty(clip);
-                        var motion = beam.AddComponent<Animation>();
-                        motion.AddClip(clip, "Follow");
-                        motion.clip = clip;
-                    }
-                    var label = new GameObject(beam.name + " Label").AddComponent<TextMesh>();
-                    label.transform.position = new Vector3(-2.5f, y + 0.52f, 0);
-                    label.text = beam.name;
-                    label.characterSize = 0.60f;
-                    label.fontSize = 40;
-                    label.transform.localScale = Vector3.one * 0.12f;
-                    beam.GetComponent<Beam>().Refresh();
-                }
-                SampleScenePresentation.Apply(scene, root);
-                if (!EditorSceneManager.SaveScene(scene, root + "/Scenes/Energy Studies.unity")) throw new IOException(root);
+                Camera camera = BeamLaboratoryEnvironment.Build(LaboratoryRoot, out Transform emitter, out Transform target);
+                DemoBloom(camera, LaboratoryRoot, 0.42f);
+                var cameraData = camera.GetUniversalAdditionalCameraData();
+                cameraData.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+                cameraData.antialiasingQuality = AntialiasingQuality.High;
+                GameObject[] styles = BeamLaboratoryEffects.Create(LaboratoryRoot, emitter, target);
+                var selector = new GameObject("Beam Selector").AddComponent<BeamLaboratorySelector>();
+                var settings = new SerializedObject(selector);
+                SetArray(settings.FindProperty("styles"), styles);
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                BeamLaboratoryPresentation.Bind(LaboratoryRoot, selector);
+                selector.Select(4);
+                if (!EditorSceneManager.SaveScene(scene, LaboratoryScene)) throw new IOException(LaboratoryScene);
             }
             finally
             {
-                SceneManager.SetActiveScene(previous);
+                if (previous.IsValid() && previous.isLoaded) SceneManager.SetActiveScene(previous);
                 EditorSceneManager.CloseScene(scene, true);
             }
-            PackageSamplePublisher.Publish(root);
         }
 
         private static void EnsureFolder(string path)

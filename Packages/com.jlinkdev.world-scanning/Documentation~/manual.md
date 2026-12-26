@@ -18,6 +18,10 @@ A `ScanProfile` is the reusable visual and timing contract for a pulse:
 - **Geometry Accents:** depth and normal discontinuity highlighting.
 - **Variation:** procedural breakup, animation speed, and camera-distance fading.
 
+Enable **Fade Trail Behind Front** for a short wake. The fill, grid, and material reveal fade with
+distance behind the moving band and reach zero at **Trail Length**. With the option off, the fill
+builds up inside the swept area as the front travels onward.
+
 Keep gameplay meaning outside the profile. A profile describes how a scan travels and looks; `ScanReceiver` and your own event listeners determine what being scanned does.
 
 ## Emitting scans
@@ -62,4 +66,4 @@ The feature evaluates independently on each eligible camera. In a URP camera sta
 - `ScanEmitter`, handle-based scripting API, receiver callbacks, and completion events
 - HLSL helpers for Shader Graph and a ready-to-use reveal Lit shader
 - Timeline track and clip support
-- Scene-view gizmos, setup validation, custom inspectors, EditMode tests, and a focused greybox sample
+- Scene-view gizmos, setup validation, custom inspectors, EditMode tests, and the World Scan Demo survey range

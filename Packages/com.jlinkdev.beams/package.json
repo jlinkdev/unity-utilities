@@ -18,18 +18,19 @@
   },
   "dependencies": {
     "com.unity.render-pipelines.universal": "17.0.3",
-    "com.unity.modules.physics": "1.0.0"
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0"
   },
   "samples": [
     {
-      "displayName": "Beam Kit Demo",
-      "description": "A focused gallery of continuous, curved, electrical, branching, pulsing, and contact-aware beams.",
-      "path": "Samples~/Beam Kit Demo"
+      "displayName": "Beam Laboratory",
+      "description": "Switch between five beam presets in a calibrated chamber with a floating titanium emitter and gunmetal absorber. Includes reusable prefabs.",
+      "path": "Samples~/Beam Laboratory"
     },
     {
-      "displayName": "Energy Studies",
-      "description": "Four reusable prefabs and a comparison scene for trip lasers, mining plasma, golden healing tethers, and tractor streams.",
-      "path": "Samples~/Energy Studies"
+      "displayName": "Beam Kit Demo",
+      "description": "A technical example of moving endpoints, shader pulses, and physics contact reporting.",
+      "path": "Samples~/Beam Kit Demo"
     },
     {
       "displayName": "Orbital Descent",

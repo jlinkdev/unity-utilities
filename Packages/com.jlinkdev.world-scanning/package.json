@@ -23,7 +23,7 @@
   "samples": [
     {
       "displayName": "World Scan Demo",
-      "description": "A professional greybox facility demonstrating pulse layers, grids, edge detection, reveal responders, and gameplay callbacks.",
+      "description": "An open survey range at dawn. Follow spherical and cylindrical pulses across a tiled floor and graphite walls with material reveals and receivers.",
       "path": "Samples~/World Scan Demo"
     }
   ]

@@ -5,25 +5,29 @@ namespace jlinkdev.UnityUtilities.WorldScanning.EditableSamples
     public sealed class WorldScanDemoCamera : MonoBehaviour
     {
         [SerializeField] private Transform focus;
-        [SerializeField] private float angularSpeed = 5f;
-        [SerializeField] private float verticalBob = 0.35f;
+        [SerializeField, Min(0f)] private float angularSpeed = 0.25f;
+        [SerializeField, Range(0f, 15f)] private float orbitHalfAngle = 2.5f;
 
-        private Vector3 baseLocalPosition;
+        private Vector3 openingOffset;
+        private Quaternion openingRotation;
+        private float elapsed;
 
         private void Start()
         {
-            baseLocalPosition = transform.localPosition;
+            if (focus != null)
+                openingOffset = transform.position - focus.position;
+            openingRotation = transform.rotation;
         }
 
         private void LateUpdate()
         {
-            if (focus == null)
+            if (focus == null || angularSpeed <= 0f || orbitHalfAngle <= 0f)
                 return;
-            transform.RotateAround(focus.position, Vector3.up, angularSpeed * Time.deltaTime);
-            Vector3 position = transform.position;
-            position.y = baseLocalPosition.y + Mathf.Sin(Time.time * 0.35f) * verticalBob;
-            transform.position = position;
-            transform.LookAt(focus.position + Vector3.up * 1.5f);
+
+            elapsed += Time.deltaTime;
+            float angle = orbitHalfAngle * Mathf.Sin(elapsed * angularSpeed / orbitHalfAngle);
+            Quaternion yaw = Quaternion.AngleAxis(angle, Vector3.up);
+            transform.SetPositionAndRotation(focus.position + yaw * openingOffset, yaw * openingRotation);
         }
     }
 }

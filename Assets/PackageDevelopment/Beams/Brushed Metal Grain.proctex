@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 4,
+  "generator": "directional-noise",
+  "generatorVersion": 1,
+  "width": 256,
+  "height": 512,
+  "seed": 173,
+  "cellsX": 6,
+  "cellsY": 12,
+  "seamlessX": true,
+  "seamlessY": true,
+  "alongU": true,
+  "stretch": 12,
+  "contrast": 1.35
+}

@@ -35,7 +35,9 @@ namespace jlinkdev.UnityUtilities.WorldScanning.Rendering
                 AxisShape[i] = new Vector4(data.Axis.x, data.Axis.y, data.Axis.z, (float)data.Shape);
                 Color color = data.Color.linear;
                 ColorIntensity[i] = new Vector4(color.r, color.g, color.b, data.Intensity);
-                Parameters0[i] = new Vector4(visuals.BandWidth, visuals.BandSoftness, visuals.TrailLength, visuals.TrailIntensity);
+                // Negative lengths select a finite fading wake in WorldScan.hlsl.
+                float signedTrailLength = visuals.FadeTrailBehindFront ? -visuals.TrailLength : visuals.TrailLength;
+                Parameters0[i] = new Vector4(visuals.BandWidth, visuals.BandSoftness, signedTrailLength, visuals.TrailIntensity);
                 Parameters1[i] = new Vector4(visuals.GridCellSize, visuals.GridLineWidth, visuals.GridMajorEvery, visuals.GridIntensity);
                 Parameters2[i] = new Vector4(visuals.GridMajorIntensity, visuals.EdgeIntensity, visuals.DepthEdgeThreshold, visuals.NormalEdgeThreshold);
                 Parameters3[i] = new Vector4(visuals.EdgeThickness, visuals.NoiseScale, visuals.NoiseStrength, visuals.NoiseSpeed);

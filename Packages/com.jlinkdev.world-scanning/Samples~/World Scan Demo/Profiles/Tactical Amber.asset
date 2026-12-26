@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Tactical Amber
   m_EditorClassIdentifier: jlinkdev.WorldScanning::jlinkdev.UnityUtilities.WorldScanning.ScanProfile
   shape: 0
-  duration: 2.25
-  range: 38
+  duration: 4.5
+  range: 35
   radiusOverLifetime:
     serializedVersion: 2
     m_Curve:
@@ -22,7 +22,7 @@ MonoBehaviour:
       time: 0
       value: 0
       inSlope: 0
-      outSlope: 0
+      outSlope: 1
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -30,7 +30,7 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0
+      inSlope: 1
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -44,7 +44,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.15
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -52,7 +52,7 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.08
+      time: 0.035
       value: 1
       inSlope: 0
       outSlope: 0
@@ -61,8 +61,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.85
-      value: 0.9
+      time: 0.82
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -83,8 +83,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   colorOverLifetime:
     serializedVersion: 2
-    key0: {r: 1, g: 0.42, b: 0.06, a: 1}
-    key1: {r: 1, g: 0.565, b: 0.295, a: 0.85}
+    key0: {r: 1, g: 0.48, b: 0.12, a: 1}
+    key1: {r: 1, g: 0.48, b: 0.12, a: 1}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
@@ -113,24 +113,25 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   cylinderHalfHeight: 12
   timeMode: 0
-  bandWidth: 0.75
-  bandSoftness: 0.3
-  trailLength: 8
-  trailIntensity: 0.12
-  emissionIntensity: 1.5
+  bandWidth: 0.04
+  bandSoftness: 0.032
+  trailLength: 1.5
+  trailIntensity: 0.002
+  fadeTrailBehindFront: 1
+  emissionIntensity: 2.7
   gridEnabled: 1
-  gridCellSize: 1
-  gridLineWidth: 0.045
+  gridCellSize: 0.6
+  gridLineWidth: 0.006
   gridMajorEvery: 5
-  gridIntensity: 0.4
-  gridMajorIntensity: 0.7
+  gridIntensity: 0.028
+  gridMajorIntensity: 0.25
   edgesEnabled: 1
-  edgeIntensity: 0.9
+  edgeIntensity: 0.25
   depthEdgeThreshold: 0.08
   normalEdgeThreshold: 0.22
   edgeThickness: 1
   noiseScale: 0.18
-  noiseStrength: 0.18
+  noiseStrength: 0.015
   noiseSpeed: 0.35
   cameraDistanceFadeStart: 80
   cameraDistanceFadeEnd: 140

@@ -69,9 +69,9 @@ package’s requirements for supported configurations.
 
 ### Effects and environments
 
-- [Beams](../Packages/com.jlinkdev.beams/README.md) · **Orbital Descent** · `orbital-descent.jpg`<br>
-  Let the column reach the middle of the basin. Energy Studies compares the four prefabs.<br>
-  `energy-studies.png` · `orbital-descent.webp`
+- [Beams](../Packages/com.jlinkdev.beams/README.md) · **Beam Laboratory** · `mining-plasma.jpg`<br>
+  Select Mining Plasma with **2**. Record keys **1–5** in order for `beam-laboratory-motion.mp4`. Keep about a second of each preset at normal speed for `beam-presets.webp`. Compare all five in `beam-laboratory.jpg`.<br>
+  In **Orbital Descent**, wait for the column to reach the basin center for `orbital-descent.jpg` and `orbital-descent.webp`.
 
 - [Forcefields](../Packages/com.jlinkdev.forcefields/README.md) · **Forcefield Showcase** · `preset-gallery.jpg`<br>
   Leave automatic impacts on. Frame all five shields, then switch to the 20-field stress wall.<br>
@@ -89,9 +89,8 @@ package’s requirements for supported configurations.
   Use the opening flight view. Capture one eight-second slide in **Tidal Veil** at 1:1. Compare **Shoulders and Pockets** with **Shoulder Surface Detail** at the same camera position.<br>
   `tidal-veil.webp` · `shoulder-surface-detail.jpg`
 
-- [World Scanning](../Packages/com.jlinkdev.world-scanning/README.md) · **World Scan Demo** · `survey-cyan.jpg`<br>
-  Wait for Survey Cyan to reach the far pillars. Use Next Profile for Tactical Amber. Crop to the scene.<br>
-  `world-scan.webp` · `tactical-amber.jpg`
+- [World Scanning](../Packages/com.jlinkdev.world-scanning/README.md) · **World Scan Demo** · `Images/range-amber.jpg`<br>
+  Capture Survey Cyan as it reaches the first wall for `Images/survey-range.jpg`. Press **N** for Tactical Amber. Keep the controls closed and record the sweep for `amber-sweep.webp`.
 
 ### Procedural assets
 

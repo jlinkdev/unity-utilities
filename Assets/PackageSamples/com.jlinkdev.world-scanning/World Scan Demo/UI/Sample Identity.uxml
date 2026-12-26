@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:VisualElement class="sample-identity" picking-mode="Ignore">
+    <ui:VisualElement class="sample-identity" style="width: 36%; min-width: 210px;" picking-mode="Ignore">
         <ui:VisualElement class="sample-identity-content" picking-mode="Ignore">
             <ui:VisualElement class="sample-identity-gradient" picking-mode="Ignore" />
             <ui:Label class="sample-symbol" text="&#xf04e;" picking-mode="Ignore" />

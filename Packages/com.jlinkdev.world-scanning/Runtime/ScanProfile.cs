@@ -20,6 +20,8 @@ namespace jlinkdev.UnityUtilities.WorldScanning
         [SerializeField, Min(0.001f)] private float bandSoftness = 0.45f;
         [SerializeField, Min(0f)] private float trailLength = 12f;
         [SerializeField, Range(0f, 1f)] private float trailIntensity = 0.12f;
+        [Tooltip("Fade the trail, grid, and material reveal back to zero within Trail Length behind the moving front.")]
+        [SerializeField] private bool fadeTrailBehindFront;
         [SerializeField, Min(0f)] private float emissionIntensity = 1.4f;
 
         [Header("World Grid")]
@@ -73,6 +75,7 @@ namespace jlinkdev.UnityUtilities.WorldScanning
                 bandSoftness,
                 trailLength,
                 trailIntensity,
+                fadeTrailBehindFront,
                 gridEnabled ? gridCellSize : 0f,
                 gridLineWidth,
                 gridMajorEvery,
@@ -124,6 +127,7 @@ namespace jlinkdev.UnityUtilities.WorldScanning
             float bandSoftness,
             float trailLength,
             float trailIntensity,
+            bool fadeTrailBehindFront,
             float gridCellSize,
             float gridLineWidth,
             int gridMajorEvery,
@@ -143,6 +147,7 @@ namespace jlinkdev.UnityUtilities.WorldScanning
             BandSoftness = bandSoftness;
             TrailLength = trailLength;
             TrailIntensity = trailIntensity;
+            FadeTrailBehindFront = fadeTrailBehindFront;
             GridCellSize = gridCellSize;
             GridLineWidth = gridLineWidth;
             GridMajorEvery = gridMajorEvery;
@@ -163,6 +168,7 @@ namespace jlinkdev.UnityUtilities.WorldScanning
         public float BandSoftness { get; }
         public float TrailLength { get; }
         public float TrailIntensity { get; }
+        public bool FadeTrailBehindFront { get; }
         public float GridCellSize { get; }
         public float GridLineWidth { get; }
         public int GridMajorEvery { get; }

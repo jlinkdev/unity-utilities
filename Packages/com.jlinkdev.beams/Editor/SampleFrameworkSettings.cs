@@ -13,8 +13,8 @@ namespace jlinkdev.SampleInstallation
         internal const string SampleName = "Beams samples";
         internal static readonly Dictionary<string, string> Samples = new Dictionary<string, string>
         {
+            { "Beam Laboratory", "3cb9fd103f038b2603feef75080b225d" },
             { "Beam Kit Demo", "3a726dc3dc954c4f6227b9e5254eb988" },
-            { "Energy Studies", "3cb9fd103f038b2603feef75080b225d" },
             { "Orbital Descent", "ce85f3754adbb555c2cd9a2eb7273f18" },
         };
     }
