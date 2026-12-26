@@ -1,5 +1,11 @@
 # Procedural Textures
 
+Build texture assets from noise, gradients, masks and repeating patterns. Warp the source, blur it or trace its edges in the Inspector.
+
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![Texture Atlas compares straight and warped stripes, blur and outlines on the same source shapes](Documentation~/processing.png)
+
 ## Requirements
 
 Unity 6000.0 or newer. Generation uses the CPU and supports any render pipeline. Noise uses Unity Mathematics. Package Manager resolves Newtonsoft Json for the Editor recipe writer.
@@ -34,6 +40,10 @@ The caller owns the generated Unity object. Enumerate `TextureCatalog.All` for s
 ## Sample
 
 Import **Texture Atlas** from this package’s **Samples** tab in Package Manager. Open **Resolution** to compare the same ridged field at 64 × 64 and 512 × 512. **Processing** shows warp, blur and outlines, and **Gradients and LUTs** shows a 256 × 1 palette shading noise. The other scenes cover noise, masks and patterns. [Sample guide](Samples~/Texture%20Atlas/README.md)
+
+![Gradient swatches, continuous and banded palettes, and a color lookup applied to fractal noise](Documentation~/gradients.jpg)
+
+[Compare all 34 generator outputs](Documentation~/generators.md).
 
 ## Limitations
 

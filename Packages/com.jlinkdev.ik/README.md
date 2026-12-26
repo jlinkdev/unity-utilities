@@ -3,6 +3,10 @@
 Lightweight limb, chain, aiming, and ground-target IK components in the
 `jlinkdev.UnityUtilities.IK` namespace.
 
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![A two-bone limb bends toward a teal target with an orange pole hint beside it](Documentation~/two-bone.jpg)
+
 ## Requirements
 
 - Unity `2022.3` or newer.
@@ -37,6 +41,17 @@ Solvers run in `LateUpdate` by default. For explicit Animator ordering, disable
 Import **IK** from the package's **Samples** tab. Open `Scenes/IK Demo.unity`
 and press Play. Use the overlay to choose a solver station and drag its target
 or pole controls. See the [sample guide](Samples~/IK/README.md).
+
+<details>
+<summary>Move the two-bone target · silent loop</summary>
+
+![The limb bends and extends as the teal target moves around the fixed orange pole hint](Documentation~/target-pad.webp)
+
+</details>
+
+Switch to **FABRIK Chain** and drag in **Target Grid** to move the end of a longer chain.
+
+![A segmented chain reaches toward a teal target beside the target and pole grids in IK Demo](Documentation~/fabrik.jpg)
 
 ## Limitations
 

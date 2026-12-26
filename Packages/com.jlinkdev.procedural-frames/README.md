@@ -2,7 +2,9 @@
 
 Pull a rail wider, lift a bead out of its face, and turn the frame to inspect the mitres. The runtime workshop, Scene view handles and standalone mesh builder share one editable design.
 
-![A rounded ogee frame beside its editable moulding cross section in the Windows player](Documentation~/workshop.png)
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![Frame Workshop shows a wooden frame with carved leaf scrolls and an editable moulding profile](Documentation~/workshop.png)
 
 ## Requirements
 
@@ -32,13 +34,21 @@ https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.proc
 
 In this checkout open `Assets/PackageSamples/com.jlinkdev.procedural-frames/Frame Workshop/Scenes/Frame Workshop.unity`. In another project import **Frame Workshop** from the package’s **Samples** tab and open the imported scene. Press **Play** and choose **Loops**. The included **Ornament study** design opens with beads on the inner lip and a running leaf scroll on the outer rail. Select either loop to edit its repeats. Switch to **Frame** to reshape the base moulding or change the mount. [Workshop controls](<Samples~/Frame Workshop/README.md>)
 
+Under **Repeating detail**, change **Size** and **Gap**. The green and coral handles on the bottom rail adjust the same values.
+
+![The Loops panel shows Beads selected beside the frame, with green and coral handles on the lower rail](Documentation~/loop-detail.jpg)
+
+Compare a beaded edge, a leaf scroll and a wider gap between repeats in these detail studies.
+
+![Three frame designs with close views of the beading and leaf scrolls on their rails](Documentation~/ornament-variations.png)
+
 ## Limitations
 
 Rectangular and oval rails support a sculpted silhouette around a fixed artwork opening. Mat and artwork faces represent display inserts. The floater includes a shelf and canvas sides. Enable **Easel back** for a tabletop frame with a backing board, hinge and deployed leg. Set **Lean angle** to 5–25°. Glazing and hanging hardware are outside this version. The workshop targets mouse input in a dedicated scene. Runtime OBJ export needs a writable filesystem.
 
 ## Documentation
 
-[Subtle and dramatic oval scallops](Documentation~/oval-scallop-studies.png) · [Subtle and dramatic rectangular edges](Documentation~/rectangular-edge-studies.png) · [Workshop edge handles](Documentation~/rectangular-edge-controls.png) · [Linked corner variations](Documentation~/corner-variations.png) · [Corner mesh topology](Documentation~/corner-topology.png) · [Rope, fluting and egg-and-dart comparison](Documentation~/classical-ornaments.png) · [Ornament variations](Documentation~/ornament-variations.png) · [Workshop ornament controls](Documentation~/classical-controls.png) · [Scene view ornament handles](Documentation~/ornament-scene.png) · [Loop editing comparison](Documentation~/profile-loop-comparison.png) · [Runtime loop controls](Documentation~/profile-loop-controls.png) · [Geometry, material workflows, runtime API and design references](Documentation~/manual.md) · [Architecture review](Documentation~/architecture.md) · [Changelog](CHANGELOG.md)
+[Subtle and dramatic oval scallops](Documentation~/oval-scallop-studies.png) · [Subtle and dramatic rectangular edges](Documentation~/rectangular-edge-studies.png) · [Workshop edge handles](Documentation~/rectangular-edge-controls.png) · [Linked corner variations](Documentation~/corner-variations.png) · [Corner mesh topology](Documentation~/corner-topology.png) · [Rope, fluting and egg-and-dart comparison](Documentation~/classical-ornaments.png) · [Workshop ornament controls](Documentation~/classical-controls.png) · [Scene view ornament handles](Documentation~/ornament-scene.png) · [Loop editing comparison](Documentation~/profile-loop-comparison.png) · [Runtime loop controls](Documentation~/profile-loop-controls.png) · [Geometry, material workflows, runtime API and design references](Documentation~/manual.md) · [Architecture review](Documentation~/architecture.md) · [Changelog](CHANGELOG.md)
 
 ## License
 

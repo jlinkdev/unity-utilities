@@ -3,6 +3,10 @@
 Linked planar URP portals with recursive views, traveller teleportation,
 velocity mapping, and material clipping during crossings.
 
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![An orange crate enters a cyan portal with a view into the room of purple blocks](Documentation~/portal-crossing.jpg)
+
 ## Requirements
 
 - Unity `2022.3` or newer.
@@ -38,6 +42,24 @@ Import **Portal Playground** from the package's **Samples** tab. Open
 mouse look; press R to reset and Escape to release the pointer. The scene includes
 1:1 traversal, recursion, Rigidbody transitions, and a 1:4 tabletop Size Lab.
 See the [sample guide](<Samples~/Portal Playground/README.md>).
+
+<details>
+<summary>Follow a crate through the linked pair · silent loop</summary>
+
+![An orange crate crosses the portal plane and continues among the purple blocks in the other room](Documentation~/portal-crossing.webp)
+
+</details>
+
+<details>
+<summary>Walk through the same pair · silent loop</summary>
+
+![The camera passes through the cyan frame into the room beyond it](Documentation~/walk-through.webp)
+
+</details>
+
+Face the full-size **Size Lab** entrance to see the paired openings repeat inside each other. Walk through to reach the tabletop at quarter scale.
+
+![A smaller view of the portal and the orange crate repeats inside the Size Lab entrance](Documentation~/size-lab.jpg)
 
 ## Limitations
 

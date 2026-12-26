@@ -41,6 +41,10 @@ other assets by type. Publish with **Assets > jlinkdev > Publish Package Sample*
 or `python scripts/package_samples.py --publish <package-id> "<sample>"`.
 See the [sample authoring workflow](../Assets/PackageSamples/README.md).
 
+Keep the [visual catalog](visual-catalog.md) in sync with each sample. Use the same
+static preview in the root and package READMEs, then show a second state or a
+short silent loop in the package’s **Sample** section.
+
 ## Static checks
 
 Run `python scripts/validate-packages.py` and `git diff --check` from the repository
@@ -48,6 +52,9 @@ root. The Python check requires Python 3.9 or newer and no third-party dependenc
 packages, registered samples, local Markdown destinations, and assembly JSON. It
 can be called from CI; it does not launch Unity, access the network, resolve Git
 revisions, or validate external URLs.
+
+Run `python scripts/validate-catalog.py` after adding the documentation files
+for review. It checks catalog coverage, local links, tracked media and size limits.
 
 These checks do not validate C# examples, shader compilation, rendering, asset
 references, or API compatibility. Verify documented menu names and examples against

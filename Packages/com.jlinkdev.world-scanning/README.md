@@ -3,6 +3,10 @@
 World-space scan pulses for URP, with surface bands, grids, geometry accents,
 material reveal helpers, receiver callbacks, and Timeline integration.
 
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![A cyan pulse spreads across the demonstration floor and reveals a grid on walls and pillars](Documentation~/survey-cyan.jpg)
+
 ## Requirements
 
 - Unity 6 (`6000.0` or newer).
@@ -37,6 +41,17 @@ Import **World Scan Demo** from the package's **Samples** tab. Open
 `Scenes/World Scan Demo.unity` and press Play. Use **Emit Pulse** and **Next Profile**
 to explore spherical and cylindrical scans. The sample camera has its own Scan Camera Pass.
 See the [sample guide](<Samples~/World Scan Demo/README.md>).
+
+<details>
+<summary>Follow a Survey Cyan pulse · silent loop</summary>
+
+![A bright ring expands from the center of the floor, leaving a cyan grid across the floor, pillars and walls](Documentation~/world-scan.webp)
+
+</details>
+
+Choose **Next Profile** for **Tactical Amber**. The same walls pick up the orange grid as the pulse passes.
+
+![The Tactical Amber scan front draws an orange arc on the far wall and reveals a grid on the floor](Documentation~/tactical-amber.jpg)
 
 ## Limitations
 

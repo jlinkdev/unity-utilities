@@ -4,6 +4,10 @@ A bounded water system built around one shared wave surface: animated surface
 shading, a per-pixel waterline, underwater atmosphere, procedural caustics,
 surface queries, point buoyancy, and suspended particles.
 
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![Water Laboratory shows three floating crates above submerged steps and a row of depth markers](Documentation~/Images/laboratory.jpg)
+
 ## Requirements
 
 - Unity 6 (`6000.0` or newer).
@@ -59,6 +63,17 @@ crates. Controls use IMGUI and do not require an input package.
 
 Water Camera Pass runs on the laboratory camera. Use the Game view to preview its output.
 See the [sample guide](<Samples~/Water Laboratory/README.md>).
+
+<details>
+<summary>Move below the surface and back · silent loop</summary>
+
+![The camera crosses the waves, looks up at the floating crates from below and returns above the water](Documentation~/dive.webp)
+
+</details>
+
+The [validation capture](Documentation~/validation.md#captured-sample-views) below uses a fixed view in Gamma color space.
+
+![The waterline divides the view between floating crates and the submerged floor and markers](Documentation~/Images/waterline.png)
 
 ## Limitations
 

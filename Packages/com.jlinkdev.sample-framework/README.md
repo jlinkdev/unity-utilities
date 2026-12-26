@@ -1,6 +1,10 @@
 # Sample Framework
 
-Shared presentation assets for the Unity Utilities samples.
+Shared headers, type, sliders, preset shelves and studio environments for Unity Utilities samples.
+
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![The amber Sample Framework icon, Caption Preview heading and shared Barlow caption styles](Documentation~/caption-preview.png)
 
 ## Requirements
 
@@ -33,6 +37,10 @@ The **Courtyard Stone** folder contains the neutral albedo, surface normal and r
 ## Sample
 
 Import **Caption Preview**, open `Scenes/Caption Preview.unity`, and press Play. [Preview guide](<Samples~/Caption Preview/README.md>)
+
+Open **Pottery Workshop** in the separate **Procedural Pots** package to see the shared header, parameter sliders and preset shelf together.
+
+![Pottery Workshop with dimension sliders down the left and the Nursery pot selected on the shared preset shelf](Documentation~/workshop-controls.jpg)
 
 ## Limitations
 

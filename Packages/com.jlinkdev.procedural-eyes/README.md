@@ -2,9 +2,9 @@
 
 Build a matched pair of human eyes, a cuttlefish with a changing pupil silhouette, or a faceted compound eye. One controller aims the group from its center. A pair mounted in parallel stays aligned even as the target passes between the eyes.
 
-![Two floating human eyes tracking an amber target in the running Eye Workshop](Documentation~/workshop.png)
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
 
-[Compare eight pairs of hazel eyes](Documentation~/human-hazel-pairs.jpg) · [Compare six human iris colors](Documentation~/human-eye-colors.jpg) · [Watch the pair follow the roaming target](Documentation~/shared-gaze.webp) · [Inspect one iris at three pupil sizes](Documentation~/human-iris.jpg)
+![Two green cat eyes with slit pupils follow the amber target in Eye Workshop](Documentation~/cat.jpg)
 
 ## Requirements
 
@@ -27,6 +27,19 @@ https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.proc
 ## Sample
 
 Import **Eye Workshop** from the package's Samples tab. Install **jlinkdev Sample Framework** when prompted, open **Scenes/Eye Workshop.unity**, and press Play. In this checkout, open the editable scene under `Assets/PackageSamples/com.jlinkdev.procedural-eyes/Eye Workshop`. [Workshop guide](<Samples~/Eye Workshop/README.md>)
+
+Switch from **Cat** to **Human** with **Auto roam** enabled. The pair follows the same moving bead.
+
+![Two human eyes turn toward the moving amber bead above the right iris](Documentation~/workshop.png)
+
+<details>
+<summary>Follow the roaming target · silent loop</summary>
+
+![The human eyes move together as the bead travels across the preview](Documentation~/shared-gaze.webp)
+
+</details>
+
+[Eight pairs of hazel eyes](Documentation~/human-hazel-pairs.jpg) · [Six iris colors](Documentation~/human-eye-colors.jpg) · [One iris at three pupil sizes](Documentation~/human-iris.jpg)
 
 ## Limitations
 

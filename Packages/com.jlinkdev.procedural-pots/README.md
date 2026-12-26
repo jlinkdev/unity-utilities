@@ -2,7 +2,9 @@
 
 Shape a vessel on a turntable, press a thumb into the clay and attach a set of loop handles. The same recipe drives the playable workshop, the Unity component and standalone mesh generation.
 
-![A fluted two-handled urn on its matching saucer in the runtime workshop](Documentation~/workshop.png)
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![A two-handled terracotta urn sits on the Pottery Workshop turntable](Documentation~/workshop.png)
 
 ## Requirements
 
@@ -33,6 +35,10 @@ For Substance 3D Painter, **UVs > Export Painter OBJ** writes a mesh with padded
 ## Sample
 
 Import **Pottery Workshop** from the package’s Samples tab, open `Pottery Workshop.unity`, and press **Play**. Expand Pottery turntable to inspect the saved camera, wheel, and editable vessel. The controls are designed for a mouse. [Sample guide](<Samples~/Pottery Workshop/README.md>)
+
+Choose **Urn** and enable **UVs > Numbered checker**. Compare the tiles on the lip, handles and curved body.
+
+![The same urn covered with numbered teal and cream tiles to show how the UVs follow its curves](Documentation~/numbered-checker.jpg)
 
 ## Limitations
 

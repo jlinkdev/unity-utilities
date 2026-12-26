@@ -3,6 +3,10 @@
 A composable beam kit with endpoints, curved and branching paths, animated URP
 materials, and physics contact events. Gameplay behavior stays in your project.
 
+[Install](#installation) · [Quick start](#quick-start) · [Run the samples](#sample)
+
+![An orbital beam strikes the basalt basin in Orbital Descent](Documentation~/orbital-descent.jpg)
+
 ## Requirements
 
 - Unity 6 (`6000.0` or newer).
@@ -39,11 +43,20 @@ Import **Beam Kit Demo** from the package's **Samples** tab. Open
 pulses trigger automatically, and the overlay displays contact counts.
 See the [sample guide](<Samples~/Beam Kit Demo/README.md>).
 
-Import **Energy Studies** for a side-by-side scene and four standalone prefabs. The trip laser has a pencil-thin red bore. Mining Plasma has a broad amber sheath, Golden Tether follows a moving target with two orbiting filaments, and Tractor Stream sends cyan bands back to the source.
+Import [**Energy Studies**](<Samples~/Energy Studies/README.md>) for a side-by-side scene and four standalone prefabs. The trip laser has a pencil-thin red bore. Mining Plasma has a broad amber sheath, Golden Tether follows a moving target with two orbiting filaments, and Tractor Stream sends cyan bands back to the source.
 
-Import **Orbital Descent** for a sweeping column over a basalt basin. The prefab combines three tube layers, a raycast endpoint, surface glow, a cooling trail, sparks, and a drifting thermal plume. Its scene camera has a local URP bloom volume.
+![Trip Laser, Mining Plasma, Golden Tether and Tractor Stream compared on a dark background](Documentation~/energy-studies.png)
 
-Camera captures: [orbital sweep](Documentation~/orbital-descent.webp) · [energy presets](Documentation~/energy-studies.png) · [ribbon and lightning studies](Documentation~/ribbon-studies.png).
+Import [**Orbital Descent**](<Samples~/Orbital Descent/README.md>) for a sweeping column over a basalt basin. The prefab combines three tube layers, a raycast endpoint, surface glow, a cooling trail, sparks, and a drifting thermal plume. Its scene camera has a local URP bloom volume.
+
+<details>
+<summary>Watch the beam sweep across the basin · silent loop</summary>
+
+![The bright contact point moves across the rock, leaving a cooling trail behind it](Documentation~/orbital-descent.webp)
+
+</details>
+
+[Compare ribbon and lightning paths](Documentation~/ribbon-studies.png)
 
 On a Beam Ribbon Renderer, enable **Volume Tube** for a capped cross-section with view-dependent optical thickness. Leave it off for a camera-facing ribbon. **Ribbon Flow** is an editable ribbon material and Shader Graph using all four beam subgraphs.
 

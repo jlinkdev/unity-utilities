@@ -2,7 +2,9 @@
 
 Make a shelf prop, an open display book, or a readable volume from one design. Shape the binding, print individual page faces, tool the wrap, and scrub the result on the Book Workshop bench.
 
-![Atlas Nocturna on the Book Workshop turntable](Documentation~/workshop.jpg)
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![Atlas Nocturna with a dark green cover and gold tooling on the Book Workshop turntable](Documentation~/workshop.jpg)
 
 ## Requirements
 
@@ -29,6 +31,17 @@ For a local copy, choose **Install package from disk** and select `Packages/com.
 ## Sample
 
 Import **Book Workshop** from the package’s Samples tab. Open **Scenes/Book Workshop.unity** and press Play. In this checkout the editable scene lives under `Assets/PackageSamples/com.jlinkdev.procedural-books/Book Workshop`. The sample uses the shared studio controls and presentation assets. [Workshop guide](<Samples~/Book Workshop/README.md>)
+
+Open **Atlas Nocturna** in **Motion**. Pages 2 and 3 show the northern sky and the phases of the moon. Turn one leaf to reach the observing journal.
+
+![The open atlas pairs a circular star chart with eight drawings of the lunar phases](Documentation~/atlas-spread.jpg)
+
+<details>
+<summary>Open the atlas and turn a page · silent loop</summary>
+
+![The cover swings open to two illustrated plates, then a leaf turns to reveal the journal text](Documentation~/page-turn.webp)
+
+</details>
 
 ## Limitations
 

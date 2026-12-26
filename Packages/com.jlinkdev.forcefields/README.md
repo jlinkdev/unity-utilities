@@ -3,6 +3,10 @@
 URP forcefield surfaces with Fresnel glow, refraction, depth intersections,
 reusable presets, and impact ripples. The package supplies visuals without combat rules.
 
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![Five forcefield presets surround rotating cubes, with bright impact rings on the outer shields](Documentation~/preset-gallery.jpg)
+
 ## Requirements
 
 - Unity `2022.3` or newer.
@@ -40,6 +44,17 @@ Import **Forcefield Showcase** from the package's **Samples** tab. Open
 `Scenes/Forcefield Showcase.unity` and press Play. Click fields, blend presets,
 or enable the stress wall. The sample uses your active URP pipeline.
 See the [sample guide](<Samples~/Forcefield Showcase/README.md>).
+
+<details>
+<summary>Watch automatic impacts travel across the shields · silent loop</summary>
+
+![Bright ripples spread from different points on five rotating forcefield examples](Documentation~/impact.webp)
+
+</details>
+
+Open the stress wall to compare twenty fields running side by side.
+
+![Four rows of forcefields in the stress wall, each with its own rotating core and impact response](Documentation~/stress-wall.jpg)
 
 ## Limitations
 

@@ -1,5 +1,11 @@
 # Procedural Meshes
 
+Generate meshes from editable recipes. Adjust a sweep, check the UV grid and move the pivot before applying a design.
+
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![Solids compares a cutaway frustum, a height-colored capsule and six other meshes](Documentation~/solids.png)
+
 ## Requirements
 
 Unity 6000.0 or newer. Generation uses the CPU and supports any render pipeline. Package Manager resolves Newtonsoft Json for the Editor recipe writer.
@@ -32,6 +38,10 @@ The caller owns the generated Unity object. Enumerate `MeshCatalog.All` for stab
 ## Sample
 
 Import **Shape Studies** from this package’s **Samples** tab in Package Manager. Open **Solids** for topology, cut faces and vertex height, or **Surfaces** for UV mapping, sweeps and bends. [Sample guide](Samples~/Shape%20Studies/README.md)
+
+![Checker grids show how UVs wrap around discs, open and closed tori, and straight and bent ribbons](Documentation~/surfaces.png)
+
+[Compare the baked icons for all 11 generators](Documentation~/generators.md).
 
 ## Limitations
 

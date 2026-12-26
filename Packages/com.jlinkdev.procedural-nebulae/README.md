@@ -2,7 +2,9 @@
 
 A seeded, fly-through nebula with movable stellar lighting. In Starlit Passage, a folded bank of red dust crosses an amber emission cavity. A violet companion lights a smaller pocket on its flank.
 
-![Starlit Passage in the Unity Game view](Documentation~/starlit-passage.png)
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![A violet star lights a pocket of dust beside the bright amber core of Starlit Passage](Documentation~/starlit-passage.png)
 
 ## Requirements
 
@@ -30,11 +32,20 @@ The same sample includes **Backlit Bank Study**, a grayscale view with one white
 
 Open **Tidal Veil** for the color version of **Shoulder Surface Detail**. Both profiles use the same underlying sculpted banks and zero gas emission. Tidal Veil adds a lower foreground shelf and grades scattered starlight from violet through turquoise to silver. **Fold Relief** shapes smaller lips and shadow pockets along the banks. **Rear Crease** connects the shoulders of the bright rear cloud along one curved lip. Use **Foreground Shelf** to toggle the extra bank and **Transition Gas** alpha to blend the palette with **Lit Dust**. Press Play to see the layers move past one another. [Unity capture](Documentation~/tidal-veil.png)
 
+<details>
+<summary>Watch the eight-second camera move in Tidal Veil · silent loop</summary>
+
+![The blue foreground bank slides across a bright opening in the silver dust, then moves back to reveal it](Documentation~/tidal-veil.webp)
+
+</details>
+
 Tidal Veil enables **Vary Bank Layout** on its style profile. Override **Form Seed** on the volume to move, turn, stretch and bend the foreground bank, rear bank and shelf independently. **Variation Strength** blends from the profile’s default composition to the selected seed. The shipped profile uses form seed **91** and detail seed **1049**. To reproduce an alternate seed from the earlier fixed-layout version, disable **Vary Bank Layout** on a copy of the profile.
 
 Open **Shoulders and Pockets** and press Play for a 36-unit sideways camera move. This grayscale study uses one off-axis star, low wisps and zero gas emission. A separate 64³ single-channel texture adds and removes dust at the surface of two broad banks. The renderer bakes that displacement into the 128³ density grid before calculating the star’s shadows. Set the profile’s **Shape Displacement** to zero to compare the same camera and lighting with the unmodified banks. [Texture off and on](Documentation~/shoulders-and-pockets.jpg)
 
-**Shoulder Surface Detail** repeats that camera move with fine folds along the displaced boundary. **Surface Detail** controls this layer independently of the larger shoulders. The camera and stellar shadow passes sample the same fine density. Higher settings increase integration steps to resolve smaller features. [Same-camera comparison](Documentation~/shoulder-surface-detail.jpg)
+**Shoulder Surface Detail** repeats that camera move with fine folds along the displaced boundary. **Surface Detail** controls this layer independently of the larger shoulders. The camera and stellar shadow passes sample the same fine density. Higher settings increase integration steps to resolve smaller features.
+
+![A grayscale comparison of the same dust banks with broad, smooth shoulders on the left and fine folds on the right](Documentation~/shoulder-surface-detail.jpg)
 
 ## Limitations
 

@@ -7,6 +7,10 @@ gusts or obstacles should displace a persistent bank of mist.
 Previously named Volumetric Rain. See [migration](Documentation~/migration.md)
 for the new package ID, namespace, and Git URL.
 
+[Install](#installation) · [Quick start](#quick-start) · [Run the samples](#sample)
+
+![A walking figure leaves a wake in low mist between amber-lit pillars in Mist Sanctuary](Documentation~/mist-sanctuary.jpg)
+
 ## Requirements
 
 - Unity 6 (`6000.0` or newer), desktop.
@@ -61,9 +65,18 @@ alone, and press Play:
 
 The samples use camera-local rendering and keep the host project's renderer settings intact.
 
-![Rain Laboratory in Play Mode. Amber lights reflect in wet courtyard paving beside a rain-beaded stone parapet.](Documentation~/rain-laboratory.jpg)
+<details>
+<summary>Follow the wake in Mist Sanctuary · silent loop</summary>
 
-![Rain Laboratory from the shelter. The left pane refracts rain and wall lights. The right bay opens directly onto the courtyard.](Documentation~/rain-shelter.jpg)
+![The walking figure parts the low fog and leaves a changing trail between the illuminated columns](Documentation~/mist-wake.webp)
+
+</details>
+
+![Dawn light above the shallow mist between the block walls of Fog Laboratory](Documentation~/fog-laboratory.jpg)
+
+In **Rain Laboratory**, switch from the [open courtyard](Documentation~/rain-laboratory.jpg) to the shelter to compare the wet pane with the open bay.
+
+![Shelter view with lights distorted by rain on the left pane and an unobstructed view on the right](Documentation~/rain-shelter.jpg)
 
 ## Limitations
 

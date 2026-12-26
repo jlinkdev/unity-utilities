@@ -2,7 +2,9 @@
 
 Draw opaque mesh assemblies as technical blueprints at runtime. A base camera captures up to four surfaces per pixel and draws their silhouettes and creases in progressively lighter ink.
 
-![Assembled and exploded gearbox rendered by the Windows sample player](Documentation~/gearbox.png)
+[Install](#installation) · [Quick start](#quick-start) · [Run the sample](#sample)
+
+![White contour lines reveal the planet gears above the partially separated gearbox housing](Documentation~/planetary-gearbox.png)
 
 ## Requirements
 
@@ -25,6 +27,15 @@ https://github.com/jlinkdev/unity-utilities.git?path=/Packages/com.jlinkdev.blue
 ## Sample
 
 Import **Planetary Gearbox** from Package Manager. Open `Planetary Gearbox.unity` and enter Play Mode. Drag to orbit, scrub **Explode**, and switch **Layers** between one and four. The sample camera runs the included blueprint feature. [Sample guide](<Samples~/Planetary Gearbox/README.md>)
+
+![Blueprint views of the same planetary gearbox assembled and with its components separated](Documentation~/gearbox.png)
+
+<details>
+<summary>Separate and reassemble the gearbox · silent loop</summary>
+
+![The gears lift out of the housing, exposing the shafts and retaining rings, then settle back into place](Documentation~/exploded-view.webp)
+
+</details>
 
 ## Limitations
 
