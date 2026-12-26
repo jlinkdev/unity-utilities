@@ -9,7 +9,7 @@ for the new package ID, namespace, and Git URL.
 
 [Install](#installation) · [Quick start](#quick-start) · [Run the samples](#sample)
 
-![A walking figure leaves a wake in low mist between amber-lit pillars in Mist Sanctuary](Documentation~/mist-sanctuary.jpg)
+![Wind-driven rain crosses the courtyard as amber lamps reflect on wet paving in Rain Laboratory](Documentation~/rain-laboratory.jpg)
 
 ## Requirements
 
@@ -65,18 +65,20 @@ alone, and press Play:
 
 The samples use camera-local rendering and keep the host project's renderer settings intact.
 
+In **Rain Laboratory**, press **2** to enter the shelter. Compare the wet glass on the left with the open bay on the right. Press **1** to return to the courtyard.
+
+![Shelter view with lights distorted by rain on the left pane and an unobstructed view on the right](Documentation~/rain-shelter.jpg)
+
+![Dawn light above the shallow mist between the block walls of Fog Laboratory](Documentation~/fog-laboratory.jpg)
+
+![A walking figure leaves a wake in low mist between amber-lit pillars in Mist Sanctuary](Documentation~/mist-sanctuary.jpg)
+
 <details>
 <summary>Follow the wake in Mist Sanctuary · silent loop</summary>
 
 ![The walking figure parts the low fog and leaves a changing trail between the illuminated columns](Documentation~/mist-wake.webp)
 
 </details>
-
-![Dawn light above the shallow mist between the block walls of Fog Laboratory](Documentation~/fog-laboratory.jpg)
-
-In **Rain Laboratory**, switch from the [open courtyard](Documentation~/rain-laboratory.jpg) to the shelter to compare the wet pane with the open bay.
-
-![Shelter view with lights distorted by rain on the left pane and an unobstructed view on the right](Documentation~/rain-shelter.jpg)
 
 ## Limitations
 

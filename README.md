@@ -23,7 +23,7 @@ Blend shield presets and ripple on impact.<br>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="Packages/com.jlinkdev.volumetric-fog-and-rain/README.md"><img src="Packages/com.jlinkdev.volumetric-fog-and-rain/Documentation~/mist-sanctuary.jpg" width="100%" alt="A walking figure leaves a wake in low mist between amber-lit pillars in Mist Sanctuary"></a><br>
+<a href="Packages/com.jlinkdev.volumetric-fog-and-rain/README.md"><img src="Packages/com.jlinkdev.volumetric-fog-and-rain/Documentation~/rain-laboratory.jpg" width="100%" alt="Wind-driven rain crosses the courtyard as amber lamps reflect on wet paving in Rain Laboratory"></a><br>
 <strong><a href="Packages/com.jlinkdev.volumetric-fog-and-rain/README.md">Volumetric Fog and Rain</a></strong><br>
 Render rain, wet glass and interactive mist.<br>
 <a href="Packages/com.jlinkdev.volumetric-fog-and-rain/README.md#requirements">Unity 6.0</a> · URP 17.0.3 · Desktop · Prototype · <a href="Packages/com.jlinkdev.volumetric-fog-and-rain/README.md#installation">Install</a>

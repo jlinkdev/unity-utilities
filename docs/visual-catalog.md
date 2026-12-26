@@ -77,9 +77,9 @@ package’s requirements for supported configurations.
   Leave automatic impacts on. Frame all five shields, then switch to the 20-field stress wall.<br>
   `impact.webp` · `stress-wall.jpg`
 
-- [Volumetric Fog and Rain](../Packages/com.jlinkdev.volumetric-fog-and-rain/README.md) · **Mist Sanctuary** · `mist-sanctuary.jpg`<br>
-  Watch the first walk across the hall. Open Fog Laboratory and Rain Laboratory separately. Install Sample Framework to check the shared Courtyard Stone shader in Fog Laboratory.<br>
-  `mist-wake.webp` · `fog-laboratory.jpg` · `rain-shelter.jpg`
+- [Volumetric Fog and Rain](../Packages/com.jlinkdev.volumetric-fog-and-rain/README.md) · **Rain Laboratory** · `rain-laboratory.jpg`<br>
+  Press **1** for the courtyard. Keep the rain streaks and lamp reflections in view. Press **2** for the shelter. Use the shared Courtyard Stone shader in Fog Laboratory and capture the first walk in Mist Sanctuary.<br>
+  `rain-shelter.jpg` · `fog-laboratory.jpg` · `mist-sanctuary.jpg` · `mist-wake.webp`
 
 - [Water System](../Packages/com.jlinkdev.water-system/README.md) · **Water Laboratory** · `Images/courtyard.jpg`<br>
   Begin at Waterline with the nearest case crossing the surface. Select **Above**, **Below** and **Waterline** for `courtyard-dive.webp`. Let each move finish.<br>
